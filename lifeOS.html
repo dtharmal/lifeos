@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="My Routine">
+<meta name="theme-color" content="#ffffff">
+<title>My Routine</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; }
+html { font-size: 16px; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif;
+  background: #fff;
+  color: #1a1a1a;
+  max-width: 600px;
+  margin: 0 auto;
+  padding-top: max(1rem, env(safe-area-inset-top));
+  padding-left: max(1rem, env(safe-area-inset-left));
+  padding-right: max(1rem, env(safe-area-inset-right));
+  padding-bottom: max(2rem, env(safe-area-inset-bottom));
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ── VIEWS ── */
+.view { display: none; }
+.view.visible { display: block; }
+
+/* ── TOP NAV ── */
+.nav { display: flex; gap: 6px; margin-bottom: 1.25rem; }
+.nav-btn {
+  flex: 1; padding: 11px 4px;
+  border: 0.5px solid #ddd; border-radius: 10px;
+  background: transparent; color: #888;
+  font-size: 14px; font-family: inherit;
+  cursor: pointer; text-align: center;
+  min-height: 44px;
+}
+.nav-btn.active { background: #f4f4f2; color: #1a1a1a; font-weight: 600; border-color: #bbb; }
+
+/* ── PAGES ── */
+.page { display: none; }
+.page.visible { display: block; }
+
+/* ── TRAINING HEADER ── */
+.train-header { display: flex; align-items: center; gap: 10px; margin-bottom: 1.25rem; }
+.back-btn {
+  width: 44px; height: 44px; border-radius: 50%;
+  border: 0.5px solid #ddd; background: transparent;
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.back-btn svg { width: 18px; height: 18px; }
+.train-nav { display: flex; gap: 5px; flex: 1; flex-wrap: wrap; }
+.train-btn {
+  flex: 1; min-width: 52px; padding: 10px 3px;
+  border: 0.5px solid #ddd; border-radius: 8px;
+  background: transparent; color: #888;
+  font-size: 12px; font-family: inherit;
+  cursor: pointer; text-align: center;
+  min-height: 44px;
+}
+.train-btn.active { background: #f4f4f2; color: #1a1a1a; font-weight: 600; border-color: #bbb; }
+
+/* ── TRAIN PAGES ── */
+.train-page { display: none; }
+.train-page.visible { display: block; }
+
+/* ── ROUTINE PILLS ── */
+.r-block { display: flex; gap: 12px; margin-bottom: 10px; align-items: flex-start; }
+.r-time { width: 64px; flex-shrink: 0; padding-top: 13px; font-size: 12px; color: #888; font-weight: 500; }
+.pill { flex: 1; border-radius: 10px; padding: 11px 14px; border: 0.5px solid #e0e0e0; }
+.pill-title { font-size: 15px; font-weight: 600; }
+.pill-sub { font-size: 13px; margin-top: 3px; line-height: 1.5; }
+.dur { font-size: 11px; color: #aaa; float: right; margin-top: 2px; }
+.rtag { display: inline-block; font-size: 11px; font-weight: 500; border-radius: 4px; padding: 2px 7px; margin-top: 5px; margin-right: 4px; }
+.train-cta { font-size: 12px; color: #085041; font-weight: 500; margin-top: 6px; display: flex; align-items: center; gap: 4px; }
+.train-cta::after { content: '→'; }
+
+.water        { background:#E6F1FB; border-color:#B5D4F4; }
+.water        .pill-title { color:#042C53; } .water        .pill-sub { color:#0C447C; }
+.journal-pill { background:#EEEDFE; border-color:#CECBF6; }
+.journal-pill .pill-title { color:#26215C; } .journal-pill .pill-sub { color:#3C3489; }
+.move         { background:#E1F5EE; border-color:#9FE1CB; cursor:pointer; }
+.move         .pill-title { color:#085041; } .move         .pill-sub { color:#0F6E56; }
+.cold         { background:#E6F1FB; border-color:#B5D4F4; }
+.cold         .pill-title { color:#042C53; } .cold         .pill-sub { color:#0C447C; }
+.coffee-pill  { background:#FAEEDA; border-color:#FAC775; }
+.coffee-pill  .pill-title { color:#412402; } .coffee-pill  .pill-sub { color:#633806; }
+.commute      { background:#EEEDFE; border-color:#CECBF6; }
+.commute      .pill-title { color:#26215C; } .commute      .pill-sub { color:#3C3489; }
+.home-pill    { background:#E1F5EE; border-color:#9FE1CB; }
+.home-pill    .pill-title { color:#085041; } .home-pill    .pill-sub { color:#0F6E56; }
+.cook         { background:#FAEEDA; border-color:#FAC775; }
+.cook         .pill-title { color:#412402; } .cook         .pill-sub { color:#633806; }
+.couple       { background:#FBEAF0; border-color:#F4C0D1; }
+.couple       .pill-title { color:#4B1528; } .couple       .pill-sub { color:#72243E; }
+.screens      { background:#FCEBEB; border-color:#F7C1C1; }
+.screens      .pill-title { color:#501313; } .screens      .pill-sub { color:#791F1F; }
+.prep         { background:#F1EFE8; border-color:#D3D1C7; }
+.prep         .pill-title { color:#2C2C2A; } .prep         .pill-sub { color:#5F5E5A; }
+.sleep        { background:#EEEDFE; border-color:#CECBF6; }
+.sleep        .pill-title { color:#26215C; } .sleep        .pill-sub { color:#3C3489; }
+
+.rtag-cortisol { background:#E1F5EE; color:#085041; }
+.rtag-reward   { background:#FAEEDA; color:#412402; }
+.rtag-huberman { background:#EEEDFE; color:#26215C; }
+.rtag-stop     { background:#FCEBEB; color:#791F1F; }
+.rtag-rule     { background:#EEEDFE; color:#3C3489; }
+.rtag-protected{ background:#FBEAF0; color:#72243E; }
+.rtag-anchor   { background:#FCEBEB; color:#791F1F; }
+.rtag-merge    { background:#FAEEDA; color:#633806; }
+.rtag-drop     { background:#FCEBEB; color:#791F1F; }
+.rtag-floor    { background:#FCEBEB; color:#791F1F; }
+
+/* ── NIGHT TIERS ── */
+.sub-toggle { display: flex; gap: 6px; margin-bottom: 1.25rem; }
+.sub-btn {
+  flex: 1; padding: 10px 4px;
+  border: 0.5px solid #ddd; border-radius: 8px;
+  background: transparent; color: #888;
+  font-size: 12px; font-family: inherit;
+  cursor: pointer; text-align: center; min-height: 44px;
+}
+.sub-btn.active { background: #f4f4f2; color: #1a1a1a; font-weight: 600; border-color: #bbb; }
+.tier-section { display: none; }
+.tier-section.visible { display: block; }
+.tier-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 12px; padding: 6px 12px; border-radius: 6px; display: inline-block; }
+.tier-label.green { background:#E1F5EE; color:#085041; }
+.tier-label.amber { background:#FAEEDA; color:#412402; }
+.tier-label.red   { background:#FCEBEB; color:#791F1F; }
+.rule-banner { display:flex; margin-bottom:1.25rem; border:0.5px solid #e0e0e0; border-radius:10px; overflow:hidden; background:#f8f8f6; }
+.rule-item { flex:1; text-align:center; padding:10px 4px; border-right:0.5px solid #e0e0e0; }
+.rule-item:last-child { border-right:none; }
+.rule-top { font-size:13px; font-weight:600; color:#1a1a1a; }
+.rule-sub { font-size:11px; color:#888; margin-top:2px; }
+
+/* ── JOURNAL ── */
+.journal-card { border:0.5px solid #e0e0e0; border-radius:10px; overflow:hidden; margin-bottom:1.25rem; }
+.journal-header { background:#f4f4f2; padding:10px 14px; font-size:11px; font-weight:600; color:#888; text-transform:uppercase; letter-spacing:0.06em; }
+.journal-q { padding:14px; border-top:0.5px solid #e0e0e0; display:flex; gap:12px; align-items:flex-start; }
+.q-num { font-size:11px; font-weight:600; color:#aaa; padding-top:2px; flex-shrink:0; width:18px; }
+.q-text { font-size:15px; color:#1a1a1a; line-height:1.5; }
+.q-hint { font-size:13px; color:#aaa; margin-top:3px; }
+
+/* ── INSIGHT ── */
+.insight { background:#f8f8f6; border-radius:10px; padding:1rem 1.25rem; margin-top:1.25rem; }
+.insight-label { font-size:11px; font-weight:600; color:#aaa; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:8px; }
+.insight-text { font-size:13px; color:#555; line-height:1.6; }
+
+/* ── TRAINING ── */
+.day-header { margin-bottom:1.25rem; }
+.day-title { font-size:18px; font-weight:600; color:#1a1a1a; }
+.day-sub { font-size:13px; color:#888; margin-top:3px; }
+.phase { margin-bottom:1rem; }
+.phase-label { font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:0.06em; color:#aaa; margin-bottom:6px; display:flex; align-items:center; gap:8px; }
+.phase-label::after { content:''; flex:1; height:0.5px; background:#ebebeb; }
+
+/* EXERCISE ROW — taller touch target */
+.ex-row { display:flex; gap:12px; align-items:flex-start; padding:12px 0; border-bottom:0.5px solid #f0f0f0; transition:opacity 0.2s; }
+.ex-row:last-child { border-bottom:none; }
+.ex-row.done { opacity:0.4; }
+.ex-row.done .ex-name { text-decoration:line-through; }
+
+/* 44pt touch target for circles */
+.check-circle {
+  width: 44px; height: 44px; border-radius: 50%;
+  border: 2px solid #ddd;
+  flex-shrink: 0; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  margin-top: 0; transition: all 0.15s; background: transparent;
+}
+.check-circle.checked { background: #1a1a1a; border-color: #1a1a1a; }
+.check-circle.checked::after { content:''; width:10px; height:6px; border-left:2px solid #fff; border-bottom:2px solid #fff; transform:rotate(-45deg) translateY(-1px); display:block; }
+
+.ex-main { flex:1; padding-top: 10px; }
+.ex-name { font-size:15px; font-weight:600; color:#1a1a1a; }
+.ex-detail { font-size:13px; color:#888; margin-top:3px; line-height:1.5; }
+.tag-row { margin-top:5px; display:flex; flex-wrap:wrap; gap:4px; align-items:center; }
+.tag { font-size:11px; font-weight:500; border-radius:4px; padding:2px 6px; }
+.tag-cable { background:#E6F1FB; color:#0C447C; }
+.tag-smith { background:#E1F5EE; color:#085041; }
+.tag-db    { background:#FAEEDA; color:#633806; }
+.tag-bw    { background:#EEEDFE; color:#3C3489; }
+.tag-land  { background:#FBEAF0; color:#72243E; }
+.tag-key   { background:#FCEBEB; color:#791F1F; }
+
+/* Weight input — 16px font prevents iOS zoom */
+.weight-row { display:flex; align-items:center; gap:8px; margin-top:8px; }
+.weight-input {
+  width: 72px; padding: 7px 10px;
+  border: 0.5px solid #ddd; border-radius: 8px;
+  font-size: 16px; /* critical — prevents iOS zoom */
+  font-family: inherit;
+  color: #1a1a1a; background: #fafafa;
+}
+.weight-input:focus { outline: none; border-color: #bbb; background: #fff; }
+.weight-unit { font-size: 13px; color: #aaa; }
+.weight-saved { font-size: 11px; color: #5DCAA5; margin-left: 4px; opacity: 0; transition: opacity 0.3s; }
+.weight-saved.show { opacity: 1; }
+
+.ex-sets { flex-shrink:0; text-align:right; padding-top:10px; }
+.sets-num { font-size:15px; font-weight:600; color:#1a1a1a; white-space:nowrap; }
+.sets-label { font-size:11px; color:#aaa; margin-top:1px; }
+
+/* Mob rows — also 44pt */
+.mob-row { display:flex; gap:12px; align-items:center; padding:8px 0; border-bottom:0.5px solid #f0f0f0; min-height:44px; }
+.mob-row:last-child { border-bottom:none; }
+.mob-row.done { opacity:0.4; }
+.mob-check {
+  width: 36px; height: 36px; border-radius: 50%;
+  border: 2px solid #ddd; flex-shrink: 0;
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  transition: all 0.15s; background: transparent;
+}
+.mob-check.checked { background: #1a1a1a; border-color: #1a1a1a; }
+.mob-check.checked::after { content:''; width:8px; height:5px; border-left:2px solid #fff; border-bottom:2px solid #fff; transform:rotate(-45deg) translateY(-1px); display:block; }
+.mob-name { font-size:14px; color:#1a1a1a; flex:1; line-height:1.4; }
+.mob-detail { font-size:12px; color:#888; margin-top:2px; }
+.mob-reps { font-size:12px; color:#aaa; flex-shrink:0; white-space:nowrap; }
+
+/* Progress */
+.progress-wrap { margin-bottom:1.25rem; }
+.progress-bar-bg { background:#f0f0f0; border-radius:99px; height:6px; overflow:hidden; }
+.progress-bar-fill { height:100%; border-radius:99px; background:#1a1a1a; transition:width 0.3s; }
+.progress-label { font-size:12px; color:#888; margin-top:5px; }
+.reset-btn { font-size:12px; color:#aaa; background:transparent; border:0.5px solid #e0e0e0; border-radius:6px; padding:6px 12px; cursor:pointer; float:right; font-family:inherit; min-height:32px; }
+
+/* Week grid */
+.week-grid { display:grid; grid-template-columns:repeat(7,1fr); gap:5px; margin-bottom:1.25rem; }
+.day-cell { text-align:center; padding:10px 2px; border-radius:8px; border:0.5px solid #e8e8e8; min-height:54px; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+.day-cell.train { background:#E1F5EE; border-color:#9FE1CB; cursor:pointer; }
+.day-cell.rest  { background:#f4f4f2; border-color:#e0e0e0; }
+.day-cell.flex  { background:#FAEEDA; border-color:#FAC775; }
+.dc-name { font-size:10px; color:#888; }
+.dc-type { font-size:11px; font-weight:600; margin-top:2px; }
+.day-cell.train .dc-type { color:#085041; }
+.day-cell.rest  .dc-type { color:#888; }
+.day-cell.flex  .dc-type { color:#633806; }
+
+.prog-card { border:0.5px solid #e8e8e8; border-radius:10px; padding:13px 14px; margin-bottom:8px; }
+.prog-title { font-size:15px; font-weight:600; color:#1a1a1a; margin-bottom:4px; }
+.prog-body { font-size:13px; color:#555; line-height:1.6; }
+</style>
+</head>
+<body>
+
+<!-- ════════════════════
+     MASTER VIEW
+════════════════════ -->
+<div class="view visible" id="view-master">
+  <div class="nav">
+    <button class="nav-btn active" onclick="showPage('morning',this)">Morning</button>
+    <button class="nav-btn" onclick="showPage('night',this)">Night</button>
+    <button class="nav-btn" onclick="showPage('journal',this)">Journal</button>
+  </div>
+
+  <!-- MORNING -->
+  <div class="page visible" id="morning">
+    <div class="r-block"><div class="r-time">5:00 AM</div><div class="pill water"><span class="dur">5 min</span><div class="pill-title">Wake + 500ml water</div><div class="pill-sub">Bottle on nightstand, prepped the night before. Concentrace drops optional. No phone.</div><span class="rtag rtag-cortisol">cortisol rising</span></div></div>
+    <div class="r-block"><div class="r-time">5:05 AM</div><div class="pill journal-pill"><span class="dur">10 min</span><div class="pill-title">Journal</div><div class="pill-sub">3 prompts. Gratitude → today's win → release yesterday. Pen and paper.</div><span class="rtag rtag-cortisol">peak cortisol window</span></div></div>
+    <div class="r-block"><div class="r-time">5:15 AM</div><div class="pill move" onclick="goToTraining()"><span class="dur">40 min</span><div class="pill-title">Train</div><div class="pill-sub">Cable machine + dumbbells. Motivational podcast in. Cortisol + adrenaline is your pre-workout.</div><div class="train-cta">Open training program</div></div></div>
+    <div class="r-block"><div class="r-time">5:55 AM</div><div class="pill cold"><span class="dur">10 min</span><div class="pill-title">Cold shower</div><div class="pill-sub">Warm rinse to start, finish with 2 min cold. Dopamine spike locks in activation.</div></div></div>
+    <div class="r-block"><div class="r-time">6:05 AM</div><div class="pill coffee-pill"><span class="dur">35 min</span><div class="pill-title">Brew V60 + get ready</div><div class="pill-sub">Grind and bloom while getting dressed. Sip while finishing up. The reward.</div><span class="rtag rtag-reward">~65 min post-wake</span> <span class="rtag rtag-huberman">caffeine window open</span></div></div>
+    <div class="r-block"><div class="r-time">6:42 AM</div><div class="pill commute"><span class="dur">33 min</span><div class="pill-title">Walk → shuttle</div><div class="pill-sub">Podcast continues here. Your knowledge input window. Morning stays clean.</div></div></div>
+    <div class="insight"><div class="insight-label">Design logic</div><div class="insight-text">102 minutes, zero wasted time. No caffeine until cortisol has peaked and training is done — the V60 becomes a reward, not a crutch. Cold shower handles 5 AM activation. The walk absorbs the podcast so the morning stays input-free and intentional.</div></div>
+  </div>
+
+  <!-- NIGHT -->
+  <div class="page" id="night">
+    <div class="sub-toggle">
+      <button class="sub-btn active" onclick="showTier('t1',this)">Tier 1</button>
+      <button class="sub-btn" onclick="showTier('t2',this)">Tier 2</button>
+      <button class="sub-btn" onclick="showTier('t3',this)">Tier 3</button>
+    </div>
+    <div class="tier-section visible" id="t1">
+      <div class="tier-label green">Home by 5 PM · 7.5 hrs sleep</div>
+      <div class="rule-banner"><div class="rule-item"><div class="rule-top">6:30 PM</div><div class="rule-sub">last food</div></div><div class="rule-item"><div class="rule-top">7:30 PM</div><div class="rule-sub">last drink</div></div><div class="rule-item"><div class="rule-top">8:30 PM</div><div class="rule-sub">screens off</div></div><div class="rule-item"><div class="rule-top">9:30 PM</div><div class="rule-sub">lights out</div></div></div>
+      <div class="r-block"><div class="r-time">5:00 PM</div><div class="pill home-pill"><span class="dur">30 min</span><div class="pill-title">Home + hard shutdown</div><div class="pill-sub">Change clothes immediately. Slack off. Work is done.</div><span class="rtag rtag-stop">no Slack after this</span></div></div>
+      <div class="r-block"><div class="r-time">5:30 PM</div><div class="pill cook"><span class="dur">60 min</span><div class="pill-title">Cook + eat dinner</div><div class="pill-sub">Done eating by 6:30 PM. Cook together when you can.</div><span class="rtag rtag-rule">3h rule</span></div></div>
+      <div class="r-block"><div class="r-time">6:30 PM</div><div class="pill couple"><span class="dur">2 hrs</span><div class="pill-title">Wife + TV / decompress</div><div class="pill-sub">Full two hours. No phone guilt-checking. Last drink by 7:30.</div><span class="rtag rtag-protected">protected</span></div></div>
+      <div class="r-block"><div class="r-time">8:30 PM</div><div class="pill screens"><span class="dur">hard stop</span><div class="pill-title">Screens off</div><div class="pill-sub">8:25 PM watch alarm as 5-min warning. Phone on airplane mode. Low-stimulus buffer begins.</div><span class="rtag rtag-anchor">root anchor</span></div></div>
+      <div class="r-block"><div class="r-time">9:00 PM</div><div class="pill prep"><span class="dur">30 min</span><div class="pill-title">Your existing routine</div><div class="pill-sub">Next-day prep → skincare → brush teeth. Outfit, bag, 500ml bottle + Concentrace, coffee gear staged.</div></div></div>
+      <div class="r-block"><div class="r-time">9:30 PM</div><div class="pill sleep"><span class="dur">7.5 hrs</span><div class="pill-title">In bed → lights out → 5:00 AM</div><div class="pill-sub">Physical book if needed. Dark, cool room. This is when the morning actually starts.</div></div></div>
+    </div>
+    <div class="tier-section" id="t2">
+      <div class="tier-label amber">Home 6–6:30 PM · 7 hrs sleep</div>
+      <div class="rule-banner"><div class="rule-item"><div class="rule-top">7:30 PM</div><div class="rule-sub">last food</div></div><div class="rule-item"><div class="rule-top">8:00 PM</div><div class="rule-sub">last drink</div></div><div class="rule-item"><div class="rule-top">9:00 PM</div><div class="rule-sub">screens off</div></div><div class="rule-item"><div class="rule-top">10:00 PM</div><div class="rule-sub">lights out</div></div></div>
+      <div class="r-block"><div class="r-time">6:30 PM</div><div class="pill home-pill"><span class="dur">instant</span><div class="pill-title">Home + shutdown</div><div class="pill-sub">Change immediately. No Slack check. Don't make it worse.</div><span class="rtag rtag-stop">no Slack after this</span></div></div>
+      <div class="r-block"><div class="r-time">6:30 PM</div><div class="pill cook"><span class="dur">60 min</span><div class="pill-title">Quick dinner</div><div class="pill-sub">Simple meal tonight. Done eating by 7:30.</div><span class="rtag rtag-merge">3h rule flexes to 2.5h</span></div></div>
+      <div class="r-block"><div class="r-time">7:30 PM</div><div class="pill couple"><span class="dur">90 min</span><div class="pill-title">Wife + TV</div><div class="pill-sub">Protected but compressed. 90 min. Last drink by 8.</div><span class="rtag rtag-protected">protected</span></div></div>
+      <div class="r-block"><div class="r-time">9:00 PM</div><div class="pill screens"><span class="dur">hard stop</span><div class="pill-title">Screens off</div><div class="pill-sub">8:55 alarm. This is where tier 2 either holds or collapses.</div><span class="rtag rtag-anchor">root anchor</span></div></div>
+      <div class="r-block"><div class="r-time">9:00 PM</div><div class="pill prep"><span class="dur">30 min</span><div class="pill-title">Your existing routine — move fast</div><div class="pill-sub">Next-day prep → skincare → brush. No lingering.</div></div></div>
+      <div class="r-block"><div class="r-time">10:00 PM</div><div class="pill sleep"><span class="dur">7 hrs</span><div class="pill-title">Lights out → 5:00 AM</div><div class="pill-sub">Minimum viable. You'll function. Morning routine still holds.</div></div></div>
+      <div class="insight"><div class="insight-label">What you sacrifice in tier 2</div><div class="insight-text">30 minutes of couple time and one sleep cycle. Name it, accept it, don't spiral. Just don't let tier 2 become the default.</div></div>
+    </div>
+    <div class="tier-section" id="t3">
+      <div class="tier-label red">Home after 7 PM · 6.5 hrs</div>
+      <div class="rule-banner"><div class="rule-item"><div class="rule-top">ASAP</div><div class="rule-sub">eat immediately</div></div><div class="rule-item"><div class="rule-top">8:30 PM</div><div class="rule-sub">last drink</div></div><div class="rule-item"><div class="rule-top">9:30 PM</div><div class="rule-sub">screens off</div></div><div class="rule-item"><div class="rule-top">10:30 PM</div><div class="rule-sub">lights out</div></div></div>
+      <div class="r-block"><div class="r-time">7:00 PM</div><div class="pill home-pill"><span class="dur">instant</span><div class="pill-title">Home + shutdown</div><div class="pill-sub">Change clothes. The shutdown ritual matters most when the day was hardest.</div><span class="rtag rtag-stop">no Slack after this</span></div></div>
+      <div class="r-block"><div class="r-time">7:00 PM</div><div class="pill cook"><span class="dur">45 min</span><div class="pill-title">Fast dinner</div><div class="pill-sub">Simplest possible — eggs, leftovers, whatever. Eat together even if it's quick.</div><span class="rtag rtag-drop">cooking ambition drops to zero</span></div></div>
+      <div class="r-block"><div class="r-time">7:45 PM</div><div class="pill couple"><span class="dur">60 min</span><div class="pill-title">Wife time</div><div class="pill-sub">One hour. Compressed but non-negotiable.</div><span class="rtag rtag-protected">non-negotiable</span></div></div>
+      <div class="r-block"><div class="r-time">8:45 PM</div><div class="pill screens"><span class="dur">hard stop</span><div class="pill-title">Screens off</div><div class="pill-sub">No doom-scrolling to decompress. That's what the hour with your wife was for.</div><span class="rtag rtag-anchor">root anchor</span></div></div>
+      <div class="r-block"><div class="r-time">8:45 PM</div><div class="pill prep"><span class="dur">30 min</span><div class="pill-title">Your existing routine</div><div class="pill-sub">If tomorrow was already prepped last night, this takes 15 min.</div></div></div>
+      <div class="r-block"><div class="r-time">9:15 PM</div><div class="pill sleep"><span class="dur">75 min</span><div class="pill-title">In bed — read or rest</div><div class="pill-sub">Extra wind-down compensates for cortisol from a hard day.</div></div></div>
+      <div class="r-block"><div class="r-time">10:30 PM</div><div class="pill sleep"><span class="dur">6.5 hrs</span><div class="pill-title">Lights out</div><div class="pill-sub">Consider 5:30 AM wake. One morning isn't failure — it's intelligent recovery.</div><span class="rtag rtag-floor">sleep floor</span></div></div>
+      <div class="insight"><div class="insight-label">The tier 3 mindset</div><div class="insight-text">Tier 3 is not failure — it's the system working as designed. Two things never move in any tier: the shutdown ritual and the time with your wife.</div></div>
+    </div>
+  </div>
+
+  <!-- JOURNAL -->
+  <div class="page" id="journal">
+    <div class="journal-card">
+      <div class="journal-header">Daily — 5 minutes at 5:05 AM</div>
+      <div class="journal-q"><div class="q-num">01</div><div><div class="q-text">What am I grateful for right now?</div><div class="q-hint">2 things, specific — not generic</div></div></div>
+      <div class="journal-q"><div class="q-num">02</div><div><div class="q-text">What would make today a genuine win?</div><div class="q-hint">1 sentence — one thing only</div></div></div>
+      <div class="journal-q"><div class="q-num">03</div><div><div class="q-text">What do I need to release from yesterday to be fully present today?</div><div class="q-hint">1 sentence — write it, put it down, move on</div></div></div>
+    </div>
+    <div class="insight"><div class="insight-label">Why this format</div><div class="insight-text">Three tight prompts — gratitude, intention, release — take 5 minutes and leave no room to spiral. The release prompt is specifically for your work stress pattern. Write it, put it down, move on.</div></div>
+  </div>
+</div>
+
+
+<!-- ════════════════════
+     TRAINING VIEW
+════════════════════ -->
+<div class="view" id="view-training">
+  <div class="train-header">
+    <button class="back-btn" onclick="goToMaster()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+    </button>
+    <div class="train-nav">
+      <button class="train-btn active" onclick="showTrainPage('tp-overview',this)">Overview</button>
+      <button class="train-btn" onclick="showTrainPage('tp-d1',this)">Day 1</button>
+      <button class="train-btn" onclick="showTrainPage('tp-d2',this)">Day 2</button>
+      <button class="train-btn" onclick="showTrainPage('tp-d3',this)">Day 3</button>
+      <button class="train-btn" onclick="showTrainPage('tp-d4',this)">Day 4</button>
+    </div>
+  </div>
+
+  <!-- OVERVIEW -->
+  <div class="train-page visible" id="tp-overview">
+    <div class="week-grid">
+      <div class="day-cell train" onclick="showTrainPage('tp-d1',document.querySelectorAll('.train-btn')[1])"><div class="dc-name">Mon</div><div class="dc-type">Push</div></div>
+      <div class="day-cell train" onclick="showTrainPage('tp-d2',document.querySelectorAll('.train-btn')[2])"><div class="dc-name">Tue</div><div class="dc-type">Squat</div></div>
+      <div class="day-cell rest"><div class="dc-name">Wed</div><div class="dc-type">Rest</div></div>
+      <div class="day-cell train" onclick="showTrainPage('tp-d3',document.querySelectorAll('.train-btn')[3])"><div class="dc-name">Thu</div><div class="dc-type">Pull</div></div>
+      <div class="day-cell rest"><div class="dc-name">Fri</div><div class="dc-type">Rest</div></div>
+      <div class="day-cell train" onclick="showTrainPage('tp-d4',document.querySelectorAll('.train-btn')[4])"><div class="dc-name">Sat</div><div class="dc-type">Hinge</div></div>
+      <div class="day-cell flex"><div class="dc-name">Sun</div><div class="dc-type">Walk</div></div>
+    </div>
+    <div class="prog-card"><div class="prog-title">Structure</div><div class="prog-body">Upper/lower split, 4 days. Each session: 5 min mobility → 30 min lifting → 5 min cool-down. Every muscle group hits twice per week. Tap any training day to jump straight in.</div></div>
+    <div class="prog-card"><div class="prog-title">Progression</div><div class="prog-body">Linear — same exercises every week. When all reps feel clean, add weight next session. Enter your working weight on each exercise; it saves automatically to this device.</div></div>
+    <div class="prog-card"><div class="prog-title">Weeks 1–2 rule</div><div class="prog-body">Stop 2 reps short of failure on every set. Build the pattern before testing the limit.</div></div>
+    <div class="prog-card"><div class="prog-title">Cable weight note</div><div class="prog-body">B52 Pro has a 2:1 pulley ratio — 50 lbs on the stack = ~25 lbs felt resistance. Log the stack weight.</div></div>
+  </div>
+
+  <!-- DAY 1 -->
+  <div class="train-page" id="tp-d1">
+    <div class="day-header"><div class="day-title">Day 1 — Upper Push <button class="reset-btn" onclick="resetDay('d1')">Reset</button></div><div class="day-sub">Monday · Chest, shoulders, triceps</div></div>
+    <div class="progress-wrap"><div class="progress-bar-bg"><div class="progress-bar-fill" id="d1-bar" style="width:0%"></div></div><div class="progress-label" id="d1-label">0 of 13 done</div></div>
+    <div class="phase"><div class="phase-label">Mobility warm-up — 5 min</div>
+      <div class="mob-row" id="d1-m1"><div class="mob-check" onclick="toggleMob('d1-m1')"></div><div class="mob-name">Jump rope<div class="mob-detail">Easy pace, get blood moving</div></div><div class="mob-reps">2 min</div></div>
+      <div class="mob-row" id="d1-m2"><div class="mob-check" onclick="toggleMob('d1-m2')"></div><div class="mob-name">Arm circles + cross-body swings<div class="mob-detail">Open the shoulder joint before loading</div></div><div class="mob-reps">30 sec each</div></div>
+      <div class="mob-row" id="d1-m3"><div class="mob-check" onclick="toggleMob('d1-m3')"></div><div class="mob-name">Cable pull-apart (light)<div class="mob-detail">Horizontal pull to chest height</div></div><div class="mob-reps">15 reps</div></div>
+      <div class="mob-row" id="d1-m4"><div class="mob-check" onclick="toggleMob('d1-m4')"></div><div class="mob-name">Scapular push-up<div class="mob-detail">On all fours, activate scapula before pressing</div></div><div class="mob-reps">10 reps</div></div>
+    </div>
+    <div class="phase"><div class="phase-label">Main work — 30 min</div>
+      <div class="ex-row" id="d1-e1"><div class="check-circle" onclick="toggleEx('d1-e1')"></div><div class="ex-main"><div class="ex-name">Smith machine bench press</div><div class="ex-detail">2 sec descent. Rest 90 sec between sets.</div><div class="tag-row"><span class="tag tag-smith">Smith</span><span class="tag tag-key">compound</span></div><div class="weight-row"><input class="weight-input" type="number" inputmode="decimal" placeholder="0" id="w-d1-e1" oninput="saveWeight('d1-e1',this.value)"><span class="weight-unit">lbs</span><span class="weight-saved" id="ws-d1-e1">saved</span></div></div><div class="ex-sets"><div class="sets-num">3×8</div><div class="sets-label">reps</div></div></div>
+      <div class="ex-row" id="d1-e2"><div class="check-circle" onclick="toggleEx('d1-e2')"></div><div class="ex-main"><div class="ex-name">DB shoulder press</div><div class="ex-detail">Lower to ear height. Rest 75 sec.</div><div class="tag-row"><span class="tag tag-db">Dumbbells</span></div><div class="weight-row"><input class="weight-input" type="number" inputmode="decimal" placeholder="0" id="w-d1-e2" oninput="saveWeight('d1-e2',this.value)"><span class="weight-unit">lbs each</span><span class="weight-saved" id="ws-d1-e2">saved</span></div></div><div class="ex-sets"><div class="sets-num">3×10</div><div class="sets-label">reps</div></div></div>
+      <div class="ex-row" id="d1-e3"><div class="check-circle" onclick="toggleEx('d1-e3')"></div><div class="ex-main"><div class="ex-name">Cable chest fly</div><div class="ex-detail">Mid-height pulley. Squeeze at centre. Rest 60 sec.</div><div class="tag-row"><span class="tag tag-cable">Cable</span></div><div class="weight-row"><input class="weight-input" type="number" inputmode="decimal" placeholder="0" id="w-d1-e3" oninput="saveWeight('d1-e3',this.value)"><span class="weight-unit">lbs (stack)</span><span class="weight-saved" id="ws-d1-e3">saved</span></div></div><div class="ex-sets"><div class="sets-num">3×12</div><div class="sets-label">reps</div></div></div>
+      <div class="ex-row" id="d1-e4"><div class="check-circle" onclick="toggleEx('d1-e4')"></div><div class="ex-main"><div class="ex-name">DB lateral raise</div><div class="ex-detail">Lead with pinky. No swinging. Rest 60 sec.</div><div class="tag-row"><span class="tag tag-db">Dumbbells</span></div><div class="weight-row"><input class="weight-input" type="number" inputmode="decimal" placeholder="0" id="w-d1-e4" oninput="saveWeight('d1-e4',this.value)"><span class="weight-unit">lbs each</span><span class="weight-saved" id="ws-d1-e4">saved</span></div></div><div class="ex-sets"><div class="sets-num">3×15</div><div class="sets-label">reps</div></div></div>
+      <div class="ex-row" id="d1-e5"><div class="check-circle" onclick="toggleEx('d1-e5')"></div><div class="ex-main"><div class="ex-name">Cable tricep pushdown</div><div class="ex-detail">Elbows pinned to sides. Full extension. Rest 60 sec.</div><div class="tag-row"><span class="tag tag-cable">Cable</span></div><div class="weight-row"><input class="weight-input" type="number" inputmode="decimal" placeholder="0" id="w-d1-e5" oninput="saveWeight('d1-e5',this.value)"><span class="weight-unit">lbs (stack)</span><span class="weight-saved" id="ws-d1-e5">saved</span></div></div><div class="ex-sets"><div class="sets-num">3×12</div><div class="sets-label">reps</div></div></div>
+    </div>
+    <div class="phase"><div class="phase-label">Cool-down — 5 min</div>
+      <div class="mob-row" id="d1-c1"><div class="mob-check" onclick="toggleMob('d1-c1')"></div><div class="mob-name">Chest stretch<div class="mob-detail">Doorway or cable. 30 sec each side.</div></div><div class="mob-reps">60 sec</div></div>
+      <div class="mob-row" id="d1-c2"><div class="mob-check" onclick="toggleMob('d1-c2')"></div><div class="mob-name">Cross-body shoulder stretch<div class="mob-detail">20 sec each arm</div></div><div class="mob-reps">40 sec</div></div>
+      <div class="mob-row" id="d1-c3"><div class="mob-check" onclick="toggleMob('d1-c3')"></div><div class="mob-name">Child's pose</div><div class="mob-reps">60 sec</div></div>
+    </div>
+  </div>
+
+  <!-- DAY 2 -->
+  <div class="train-page" id="tp-d2">
+    <div class="day-header"><div class="day-title">Day 2 — Lower Squat <button class="reset-btn" onclick="resetDay('d2')">Reset</button></div><div class="day-sub">Tuesday · Quads, glutes, core</div></div>
+    <div class="progress-wrap"><div class="progress-bar-bg"><div class="progress-bar-fill" id="d2-bar" style="width:0%"></div></div><div class="progress-label" id="d2-label">0 of 13 done</div></div>
+    <div class="phase"><div class="phase-label">Mobility warm-up — 5 min</div>
+      <div class="mob-row" id="d2-m1"><div class="mob-check" onclick="toggleMob('d2-m1')"></div><div class="mob-name">Jump rope<div class="mob-detail">Slightly higher intensity</div></div><div class="mob-reps">2 min</div></div>
+      <div class="mob-row" id="d2-m2"><div class="mob-check" onclick="toggleMob('d2-m2')"></div><div class="mob-name">Hip circle + leg swing<div class="mob-detail">Open the hip joint before loading</div></div><div class="mob-reps">30 sec each</div></div>
+      <div class="mob-row" id="d2-m3"><div class="mob-check" onclick="toggleMob('d2-m3')"></div><div class="mob-name">Bodyweight goblet squat<div class="mob-detail">Slow tempo, as deep as possible</div></div><div class="mob-reps">10 reps</div></div>
+      <div class="mob-row" id="d2-m4"><div class="mob-check" onclick="toggleMob('d2-m4')"></div><div class="mob-name">Glute bridge<div class="mob-detail">Activate glutes before squatting</div></div><div class="mob-reps">15 reps</div></div>
+    </div>
+    <div class="phase"><div class="phase-label">Main work — 30 min</div>
+      <div class="ex-row" id="d2-e1"><div class="check-circle" onclick="toggleEx('d2-e1')"></div><div class="ex-main"><div class="ex-name">Smith machine squat</div><div class="ex-detail">Feet slightly forward. 2 sec descent. Rest 90 sec.</div><div class="tag-row"><span class="tag tag-smith">Smith</span><span class="tag tag-key">compound</span></div><div class="weight-row"><input class="weight-input" type="number" inputmode="decimal" placeholder="0" id="w-d2-e1" oninput="saveWeight('d2-e1',this.value)"><span class="weight-unit">lbs</span><span class="weight-saved" id="ws-d2-e1">saved</span></div></div><div class="ex-sets"><div class="sets-num">3×8</div><div class="sets-label">reps</div></div></div>
+      <div class="ex-row" id="d2-e2"><div class="check-circle" onclick="toggleEx('d2-e2')"></div><div class="ex-main"><div class="ex-name">DB reverse lunge</div><div class="ex-detail">Step back, torso upright. Rest 75 sec.</div><div class="tag-row"><span class="tag tag-db">Dumbbells</span></div><div class="weight-row"><input class="weight-input" type="number" inputmode="decimal" placeholder="0" id="w-d2-e2" oninput="saveWeight('d2-e2',this.value)"><span class="weight-unit">lbs each</span><span class="weight-saved" id="ws-d2-e2">saved</span></div></div><div class="ex-sets"><div class="sets-num">3×10</div><div class="sets-label">each leg</div></div></div>
+      <div class="ex-row" id="d2-e3"><div class="check-circle" onclick="toggleEx('d2-e3')"></div><div class="ex-main"><div class="ex-name">Cable pull-through</div><div class="ex-detail">Low pulley, rope. Drive hips forward. Rest 60 sec.</div><div class="tag-row"><span class="tag tag-cable">Cable</span><span class="tag tag-key">hip hinge primer</span></div><div class="weight-row"><input class="weight-input" type="number" inputmode="decimal" placeholder="0" id="w-d2-e3" oninput="saveWeight('d2-e3',this.value)"><span class="weight-unit">lbs (stack)</span><span class="weight-saved" id="ws-d2-e3">saved</span></div></div><div class="ex-sets"><div class="sets-num">3×15</div><div class="sets-label">reps</div></div></div>
+      <div class="ex-row" id="d2-e4"><div class="check-circle" onclick="toggleEx('d2-e4')"></div><div class="ex-main"><div class="ex-name">DB goblet squat</div><div class="ex-detail">Hold at chest. Pause 1 sec at bottom. Rest 60 sec.</div><div class="tag-row"><span class="tag tag-db">Dumbbells</span></div><div class="weight-row"><input class="weight-input" type="number" inputmode="decimal" placeholder="0" id="w-d2-e4" oninput="saveWeight('d2-e4',this.value)"><span class="weight-unit">lbs</span><span class="weight-saved" id="ws-d2-e4">saved</span></div></div><div class="ex-sets"><div class="sets-num">3×12</div><div class="sets-label">reps</div></div></div>
+      <div class="ex-row" id="d2-e5"><div class="check-circle" onclick="toggleEx('d2-e5')"></div><div class="ex-main"><div class="ex-name">Plank</div><div class="ex-detail">Straight line head to heel. Breathe. Rest 45 sec.</div><div class="tag-row"><span class="tag tag-bw">Bodyweight</span></div></div><div class="ex-sets"><div class="sets-num">3×30</div><div class="sets-label">sec</div></div></div>
+    </div>
+    <div class="phase"><div class="phase-label">Cool-down — 5 min</div>
+      <div class="mob-row" id="d2-c1"><div class="mob-check" onclick="toggleMob('d2-c1')"></div><div class="mob-name">Deep squat hold<div class="mob-detail">Use rack for support if needed</div></div><div class="mob-reps">60 sec</div></div>
+      <div class="mob-row" id="d2-c2"><div class="mob-check" onclick="toggleMob('d2-c2')"></div><div class="mob-name">Hip flexor lunge stretch<div class="mob-detail">30 sec each side</div></div><div class="mob-reps">60 sec</div></div>
+      <div class="mob-row" id="d2-c3"><div class="mob-check" onclick="toggleMob('d2-c3')"></div><div class="mob-name">Supine figure-4<div class="mob-detail">Ankle over knee. Glute + piriformis.</div></div><div class="mob-reps">30 sec each</div></div>
+    </div>
+  </div>
+
+  <!-- DAY 3 -->
+  <div class="train-page" id="tp-d3">
+    <div class="day-header"><div class="day-title">Day 3 — Upper Pull <button class="reset-btn" onclick="resetDay('d3')">Reset</button></div><div class="day-sub">Thursday · Back, biceps, rear delts</div></div>
+    <div class="progress-wrap"><div class="progress-bar-bg"><div class="progress-bar-fill" id="d3-bar" style="width:0%"></div></div><div class="progress-label" id="d3-label">0 of 13 done</div></div>
+    <div class="phase"><div class="phase-label">Mobility warm-up — 5 min</div>
+      <div class="mob-row" id="d3-m1"><div class="mob-check" onclick="toggleMob('d3-m1')"></div><div class="mob-name">Jump rope<div class="mob-detail">Easy pace</div></div><div class="mob-reps">2 min</div></div>
+      <div class="mob-row" id="d3-m2"><div class="mob-check" onclick="toggleMob('d3-m2')"></div><div class="mob-name">Thoracic spine rotation<div class="mob-detail">Thread one arm under on all fours</div></div><div class="mob-reps">10 each side</div></div>
+      <div class="mob-row" id="d3-m3"><div class="mob-check" onclick="toggleMob('d3-m3')"></div><div class="mob-name">Dead hang<div class="mob-detail">Relax shoulders. Decompresses spine.</div></div><div class="mob-reps">20–30 sec</div></div>
+      <div class="mob-row" id="d3-m4"><div class="mob-check" onclick="toggleMob('d3-m4')"></div><div class="mob-name">Cable pull-apart (light)<div class="mob-detail">Warm up rear delts before pulling</div></div><div class="mob-reps">15 reps</div></div>
+    </div>
+    <div class="phase"><div class="phase-label">Main work — 30 min</div>
+      <div class="ex-row" id="d3-e1"><div class="check-circle" onclick="toggleEx('d3-e1')"></div><div class="ex-main"><div class="ex-name">Lat pulldown</div><div class="ex-detail">Wide grip. Pull to upper chest. Full stretch at top. Rest 90 sec.</div><div class="tag-row"><span class="tag tag-cable">Cable</span><span class="tag tag-key">compound</span></div><div class="weight-row"><input class="weight-input" type="number" inputmode="decimal" placeholder="0" id="w-d3-e1" oninput="saveWeight('d3-e1',this.value)"><span class="weight-unit">lbs (stack)</span><span class="weight-saved" id="ws-d3-e1">saved</span></div></div><div class="ex-sets"><div class="sets-num">3×10</div><div class="sets-label">reps</div></div></div>
+      <div class="ex-row" id="d3-e2"><div class="check-circle" onclick="toggleEx('d3-e2')"></div><div class="ex-main"><div class="ex-name">Cable seated row</div><div class="ex-detail">Stirrup handles, mid-height. Squeeze shoulder blades. Rest 75 sec.</div><div class="tag-row"><span class="tag tag-cable">Cable</span><span class="tag tag-key">compound</span></div><div class="weight-row"><input class="weight-input" type="number" inputmode="decimal" placeholder="0" id="w-d3-e2" oninput="saveWeight('d3-e2',this.value)"><span class="weight-unit">lbs (stack)</span><span class="weight-saved" id="ws-d3-e2">saved</span></div></div><div class="ex-sets"><div class="sets-num">3×10</div><div class="sets-label">reps</div></div></div>
+      <div class="ex-row" id="d3-e3"><div class="check-circle" onclick="toggleEx('d3-e3')"></div><div class="ex-main"><div class="ex-name">Cable face pull</div><div class="ex-detail">High pulley, rope. Pull to face, elbows high. External rotate at end. Non-negotiable for shoulder health. Rest 60 sec.</div><div class="tag-row"><span class="tag tag-cable">Cable</span><span class="tag tag-key">longevity essential</span></div><div class="weight-row"><input class="weight-input" type="number" inputmode="decimal" placeholder="0" id="w-d3-e3" oninput="saveWeight('d3-e3',this.value)"><span class="weight-unit">lbs (stack)</span><span class="weight-saved" id="ws-d3-e3">saved</span></div></div><div class="ex-sets"><div class="sets-num">3×15</div><div class="sets-label">reps</div></div></div>
+      <div class="ex-row" id="d3-e4"><div class="check-circle" onclick="toggleEx('d3-e4')"></div><div class="ex-main"><div class="ex-name">Pull-up or assisted pull-up</div><div class="ex-detail">Use Smith bar as counterweight if needed. Max clean reps. Rest 90 sec.</div><div class="tag-row"><span class="tag tag-bw">Bodyweight</span></div></div><div class="ex-sets"><div class="sets-num">3×max</div><div class="sets-label">reps</div></div></div>
+      <div class="ex-row" id="d3-e5"><div class="check-circle" onclick="toggleEx('d3-e5')"></div><div class="ex-main"><div class="ex-name">DB hammer curl</div><div class="ex-detail">Neutral grip. Builds elbow joint resilience. Rest 60 sec.</div><div class="tag-row"><span class="tag tag-db">Dumbbells</span></div><div class="weight-row"><input class="weight-input" type="number" inputmode="decimal" placeholder="0" id="w-d3-e5" oninput="saveWeight('d3-e5',this.value)"><span class="weight-unit">lbs each</span><span class="weight-saved" id="ws-d3-e5">saved</span></div></div><div class="ex-sets"><div class="sets-num">3×12</div><div class="sets-label">reps</div></div></div>
+    </div>
+    <div class="phase"><div class="phase-label">Cool-down — 5 min</div>
+      <div class="mob-row" id="d3-c1"><div class="mob-check" onclick="toggleMob('d3-c1')"></div><div class="mob-name">Lat stretch at rack<div class="mob-detail">Grab low bar, hinge back, pull one lat at a time</div></div><div class="mob-reps">30 sec each</div></div>
+      <div class="mob-row" id="d3-c2"><div class="mob-check" onclick="toggleMob('d3-c2')"></div><div class="mob-name">Thoracic extension<div class="mob-detail">Hands on rack, push chest through</div></div><div class="mob-reps">60 sec</div></div>
+      <div class="mob-row" id="d3-c3"><div class="mob-check" onclick="toggleMob('d3-c3')"></div><div class="mob-name">Neck side stretch<div class="mob-detail">Ear to shoulder. Releases upper trap tension.</div></div><div class="mob-reps">30 sec each</div></div>
+    </div>
+  </div>
+
+  <!-- DAY 4 -->
+  <div class="train-page" id="tp-d4">
+    <div class="day-header"><div class="day-title">Day 4 — Lower Hinge + Core <button class="reset-btn" onclick="resetDay('d4')">Reset</button></div><div class="day-sub">Saturday · Hamstrings, glutes, posterior chain</div></div>
+    <div class="progress-wrap"><div class="progress-bar-bg"><div class="progress-bar-fill" id="d4-bar" style="width:0%"></div></div><div class="progress-label" id="d4-label">0 of 13 done</div></div>
+    <div class="phase"><div class="phase-label">Mobility warm-up — 5 min</div>
+      <div class="mob-row" id="d4-m1"><div class="mob-check" onclick="toggleMob('d4-m1')"></div><div class="mob-name">Jump rope<div class="mob-detail">Easy pace</div></div><div class="mob-reps">2 min</div></div>
+      <div class="mob-row" id="d4-m2"><div class="mob-check" onclick="toggleMob('d4-m2')"></div><div class="mob-name">Cat-cow<div class="mob-detail">Spine articulation — prep lower back before hinging</div></div><div class="mob-reps">10 reps</div></div>
+      <div class="mob-row" id="d4-m3"><div class="mob-check" onclick="toggleMob('d4-m3')"></div><div class="mob-name">Good morning (bodyweight)<div class="mob-detail">Hands behind head, slow hip hinge unloaded</div></div><div class="mob-reps">10 reps</div></div>
+      <div class="mob-row" id="d4-m4"><div class="mob-check" onclick="toggleMob('d4-m4')"></div><div class="mob-name">World's greatest stretch<div class="mob-detail">Lunge + reach + rotate. 5 each side.</div></div><div class="mob-reps">5 each side</div></div>
+    </div>
+    <div class="phase"><div class="phase-label">Main work — 30 min</div>
+      <div class="ex-row" id="d4-e1"><div class="check-circle" onclick="toggleEx('d4-e1')"></div><div class="ex-main"><div class="ex-name">Smith machine Romanian deadlift</div><div class="ex-detail">Hinge at hips, soft knee, bar close to legs. Feel hamstring stretch at bottom. Rest 90 sec.</div><div class="tag-row"><span class="tag tag-smith">Smith</span><span class="tag tag-key">compound</span></div><div class="weight-row"><input class="weight-input" type="number" inputmode="decimal" placeholder="0" id="w-d4-e1" oninput="saveWeight('d4-e1',this.value)"><span class="weight-unit">lbs</span><span class="weight-saved" id="ws-d4-e1">saved</span></div></div><div class="ex-sets"><div class="sets-num">3×8</div><div class="sets-label">reps</div></div></div>
+      <div class="ex-row" id="d4-e2"><div class="check-circle" onclick="toggleEx('d4-e2')"></div><div class="ex-main"><div class="ex-name">Single-leg DB Romanian deadlift</div><div class="ex-detail">DB in opposite hand to standing leg. Builds unilateral balance. Rest 75 sec.</div><div class="tag-row"><span class="tag tag-db">Dumbbells</span><span class="tag tag-key">longevity essential</span></div><div class="weight-row"><input class="weight-input" type="number" inputmode="decimal" placeholder="0" id="w-d4-e2" oninput="saveWeight('d4-e2',this.value)"><span class="weight-unit">lbs</span><span class="weight-saved" id="ws-d4-e2">saved</span></div></div><div class="ex-sets"><div class="sets-num">3×10</div><div class="sets-label">each leg</div></div></div>
+      <div class="ex-row" id="d4-e3"><div class="check-circle" onclick="toggleEx('d4-e3')"></div><div class="ex-main"><div class="ex-name">Landmine rotation</div><div class="ex-detail">Rotational core — picking up kids, carrying things. Rest 60 sec.</div><div class="tag-row"><span class="tag tag-land">Landmine</span><span class="tag tag-key">functional core</span></div><div class="weight-row"><input class="weight-input" type="number" inputmode="decimal" placeholder="0" id="w-d4-e3" oninput="saveWeight('d4-e3',this.value)"><span class="weight-unit">lbs (plate)</span><span class="weight-saved" id="ws-d4-e3">saved</span></div></div><div class="ex-sets"><div class="sets-num">3×10</div><div class="sets-label">each side</div></div></div>
+      <div class="ex-row" id="d4-e4"><div class="check-circle" onclick="toggleEx('d4-e4')"></div><div class="ex-main"><div class="ex-name">Cable pull-through</div><div class="ex-detail">Low pulley, rope. Hip drive. Reinforce the hinge. Rest 60 sec.</div><div class="tag-row"><span class="tag tag-cable">Cable</span></div><div class="weight-row"><input class="weight-input" type="number" inputmode="decimal" placeholder="0" id="w-d4-e4" oninput="saveWeight('d4-e4',this.value)"><span class="weight-unit">lbs (stack)</span><span class="weight-saved" id="ws-d4-e4">saved</span></div></div><div class="ex-sets"><div class="sets-num">3×15</div><div class="sets-label">reps</div></div></div>
+      <div class="ex-row" id="d4-e5"><div class="check-circle" onclick="toggleEx('d4-e5')"></div><div class="ex-main"><div class="ex-name">Dead bug</div><div class="ex-detail">Arm + opposite leg extend slowly, lower back flat. Best anti-extension core for longevity. Rest 45 sec.</div><div class="tag-row"><span class="tag tag-bw">Bodyweight</span><span class="tag tag-key">longevity essential</span></div></div><div class="ex-sets"><div class="sets-num">3×8</div><div class="sets-label">each side</div></div></div>
+    </div>
+    <div class="phase"><div class="phase-label">Cool-down — 5 min</div>
+      <div class="mob-row" id="d4-c1"><div class="mob-check" onclick="toggleMob('d4-c1')"></div><div class="mob-name">Standing hamstring stretch<div class="mob-detail">Foot on bench, hinge forward. 30 sec each.</div></div><div class="mob-reps">60 sec</div></div>
+      <div class="mob-row" id="d4-c2"><div class="mob-check" onclick="toggleMob('d4-c2')"></div><div class="mob-name">Pigeon pose or figure-4<div class="mob-detail">Deep glute + hip opener. 45 sec each.</div></div><div class="mob-reps">90 sec</div></div>
+      <div class="mob-row" id="d4-c3"><div class="mob-check" onclick="toggleMob('d4-c3')"></div><div class="mob-name">Child's pose<div class="mob-detail">Final decompression for lower back</div></div><div class="mob-reps">60 sec</div></div>
+    </div>
+    <div class="insight"><div class="insight-label">Why day 4 matters most</div><div class="insight-text">The posterior chain is the foundation — picking up a child without injury, staying active into your 60s and 70s. The landmine rotation and single-leg RDL are the two most functional exercises in this program. Don't skip Saturday.</div></div>
+  </div>
+</div>
+
+<script>
+function showPage(id, btn) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('visible'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('visible');
+  btn.classList.add('active');
+}
+function showTier(id, btn) {
+  document.querySelectorAll('.tier-section').forEach(s => s.classList.remove('visible'));
+  document.querySelectorAll('.sub-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('visible');
+  btn.classList.add('active');
+}
+function goToTraining() {
+  document.getElementById('view-master').classList.remove('visible');
+  document.getElementById('view-training').classList.add('visible');
+  window.scrollTo(0,0);
+}
+function goToMaster() {
+  document.getElementById('view-training').classList.remove('visible');
+  document.getElementById('view-master').classList.add('visible');
+  window.scrollTo(0,0);
+}
+function showTrainPage(id, btn) {
+  document.querySelectorAll('.train-page').forEach(p => p.classList.remove('visible'));
+  document.querySelectorAll('.train-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('visible');
+  if (btn) btn.classList.add('active');
+  window.scrollTo(0,0);
+}
+function toggleEx(id) {
+  const row = document.getElementById(id);
+  const circle = row.querySelector('.check-circle');
+  const checked = circle.classList.toggle('checked');
+  row.classList.toggle('done', checked);
+  localStorage.setItem('chk_'+id, checked ? '1' : '0');
+  updateProgress(id.split('-')[0]);
+}
+function toggleMob(id) {
+  const row = document.getElementById(id);
+  const circle = row.querySelector('.mob-check');
+  const checked = circle.classList.toggle('checked');
+  row.classList.toggle('done', checked);
+  localStorage.setItem('chk_'+id, checked ? '1' : '0');
+  updateProgress(id.split('-')[0]);
+}
+function saveWeight(id, val) {
+  localStorage.setItem('wt_'+id, val);
+  const badge = document.getElementById('ws-'+id);
+  if (badge) { badge.classList.add('show'); clearTimeout(badge._t); badge._t = setTimeout(() => badge.classList.remove('show'), 1500); }
+}
+function updateProgress(day) {
+  const page = document.getElementById('tp-'+day);
+  if (!page) return;
+  const items = page.querySelectorAll('[id^="'+day+'-"]');
+  let total=0, done=0;
+  items.forEach(item => { const c = item.querySelector('.check-circle, .mob-check'); if (c) { total++; if (c.classList.contains('checked')) done++; } });
+  const pct = total ? Math.round((done/total)*100) : 0;
+  const bar = document.getElementById(day+'-bar');
+  const label = document.getElementById(day+'-label');
+  if (bar) bar.style.width = pct+'%';
+  if (label) label.textContent = done+' of '+total+' done';
+}
+function resetDay(day) {
+  const page = document.getElementById('tp-'+day);
+  if (!page) return;
+  page.querySelectorAll('[id^="'+day+'-"]').forEach(item => {
+    const c = item.querySelector('.check-circle, .mob-check');
+    if (c) { c.classList.remove('checked'); item.classList.remove('done'); }
+    localStorage.removeItem('chk_'+item.id);
+  });
+  updateProgress(day);
+}
+function restoreState() {
+  ['d1','d2','d3','d4'].forEach(day => {
+    const page = document.getElementById('tp-'+day);
+    if (!page) return;
+    page.querySelectorAll('[id^="'+day+'-"]').forEach(item => {
+      if (localStorage.getItem('chk_'+item.id)==='1') {
+        const c = item.querySelector('.check-circle, .mob-check');
+        if (c) { c.classList.add('checked'); item.classList.add('done'); }
+      }
+    });
+    page.querySelectorAll('.weight-input').forEach(input => {
+      const saved = localStorage.getItem('wt_'+input.id.replace('w-',''));
+      if (saved) input.value = saved;
+    });
+    updateProgress(day);
+  });
+}
+restoreState();
+</script>
+</body>
+</html>
