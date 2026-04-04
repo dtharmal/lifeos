@@ -1,0 +1,198 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans)}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:1.25rem;padding-top:1rem}
+.btn{padding:5px 14px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);background:transparent;cursor:pointer;font-size:13px;color:var(--color-text-primary);transition:background 0.15s}
+.btn:hover,.btn.active{background:var(--color-background-secondary)}
+.btn.active{border-color:var(--color-border-primary);font-weight:500}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:1rem;font-size:12px;color:var(--color-text-secondary)}
+.leg-dot{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:4px;vertical-align:middle}
+.tbl-wrap{overflow-x:auto;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg)}
+table{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed}
+thead tr{background:var(--color-background-secondary)}
+th{padding:9px 6px;text-align:center;font-weight:500;font-size:12px;color:var(--color-text-secondary);border-bottom:0.5px solid var(--color-border-tertiary);white-space:nowrap}
+th.species-col{text-align:left;width:170px;min-width:140px}
+td{padding:7px 6px;text-align:center;border-bottom:0.5px solid var(--color-border-tertiary);white-space:nowrap}
+td.name{text-align:left;font-size:12px;color:var(--color-text-primary);padding-left:10px;font-weight:400}
+td.cat{text-align:left;font-size:11px;color:var(--color-text-secondary);padding-left:10px}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:var(--color-background-secondary)}
+.sep td{background:var(--color-background-tertiary);font-size:11px;font-weight:500;color:var(--color-text-secondary);padding:5px 10px;text-transform:uppercase;letter-spacing:0.04em;border-bottom:0.5px solid var(--color-border-tertiary)}
+.note{font-size:11px;color:var(--color-text-secondary);margin-top:1rem;padding-bottom:1rem;line-height:1.6}
+.chip{display:inline-block;width:28px;height:20px;border-radius:3px;font-size:10px;font-weight:500;line-height:20px;text-align:center}
+.open{background:#C0DD97;color:#27500A}
+.partial{background:#FAC775;color:#633806}
+.closed{background:transparent;color:var(--color-text-secondary)}
+.state-badge{display:inline-block;font-size:10px;padding:2px 7px;border-radius:9px;font-weight:500;margin-right:4px}
+.wa{background:#B5D4F4;color:#0C447C}
+.or{background:#9FE1CB;color:#085041}
+</style>
+
+<div class="controls">
+  <button class="btn active" onclick="filter('all',this)">All</button>
+  <button class="btn" onclick="filter('WA',this)">Washington only</button>
+  <button class="btn" onclick="filter('OR',this)">Oregon only</button>
+  <button class="btn" onclick="filter('Fishing',this)">Fishing</button>
+  <button class="btn" onclick="filter('Hunting',this)">Hunting</button>
+  <button class="btn" onclick="filter('Shellfish',this)">Shellfish/Crabbing</button>
+</div>
+
+<div class="legend">
+  <span><span class="leg-dot" style="background:#C0DD97"></span>Open / active season</span>
+  <span><span class="leg-dot" style="background:#FAC775"></span>Partial / quota-limited</span>
+  <span><span class="leg-dot open" style="opacity:0.3;border:0.5px solid var(--color-border-tertiary)"></span>Closed</span>
+</div>
+
+<div class="tbl-wrap">
+<table id="main-table">
+<thead>
+<tr>
+  <th class="species-col">Species / Activity</th>
+  <th>Jan</th><th>Feb</th><th>Mar</th><th>Apr</th><th>May</th><th>Jun</th>
+  <th>Jul</th><th>Aug</th><th>Sep</th><th>Oct</th><th>Nov</th><th>Dec</th>
+</tr>
+</thead>
+<tbody id="tbody"></tbody>
+</table>
+</div>
+<p class="note">* Seasons are general guidance for 2025–2026. Many species have zone-specific, quota-limited, or draw-only variants — always verify exact dates with WDFW (wdfw.wa.gov) and ODFW (myodfw.com) before heading out. P = partial (select areas/quotas/weapons only). Razor clams open select coastal beaches only; check biotoxin status before harvest.</p>
+
+<script>
+const O='open', P='partial', C='closed';
+const MONTHS=12;
+function mo(arr){return arr;}
+
+const rows=[
+  {section:'— WASHINGTON: Freshwater Fishing —'},
+  {name:'Trout (lakes & ponds)',state:'WA',type:'Fishing',m:[O,O,O,O,O,O,O,O,O,O,O,O],note:'Year-round in most lakes'},
+  {name:'Trout (rivers & streams)',state:'WA',type:'Fishing',m:[C,C,C,C,O,O,O,O,O,O,C,C],note:'Sat before Memorial Day – Oct 31'},
+  {name:'Steelhead (winter)',state:'WA',type:'Fishing',m:[O,O,O,P,C,C,C,C,C,C,C,O],note:'Most rivers Dec–Mar; 2 hatchery/day'},
+  {name:'Steelhead (summer)',state:'WA',type:'Fishing',m:[C,C,C,C,O,O,O,O,O,C,C,C],note:'Select rivers May–Sep'},
+  {name:'Salmon (Puget Sound)',state:'WA',type:'Fishing',m:[C,C,C,P,P,P,O,O,O,O,P,C],note:'Varies by marine area; peak Jul–Sep; 2026 is even year (no pink in Puget Sound)'},
+  {name:'Salmon (Columbia River)',state:'WA',type:'Fishing',m:[C,C,O,O,O,O,O,O,O,O,C,C],note:'Spring Chinook Mar–Jul; Coho/Chinook fall at Buoy 10 (Aug–Sep)'},
+  {name:'Bass (largemouth/smallmouth)',state:'WA',type:'Fishing',m:[C,C,C,O,O,O,O,O,O,O,C,C],note:'Year-round open but peak Apr–Oct'},
+  {name:'Walleye / Kokanee',state:'WA',type:'Fishing',m:[C,C,C,O,O,O,O,C,C,C,C,C],note:'Apr–Jun peak; Columbia/Franklin Cty waters'},
+  {name:'Sturgeon (white)',state:'WA',type:'Fishing',m:[O,O,O,O,O,O,O,O,O,O,O,O],note:'Year-round C&R most areas; limited retention windows on Columbia'},
+  {section:'— WASHINGTON: Saltwater Fishing —'},
+  {name:'Halibut (Puget Sound)',state:'WA',type:'Fishing',m:[C,C,C,O,O,O,C,C,C,C,C,C],note:'Apr 2 – Jun 30, 2026 (quota-based)'},
+  {name:'Halibut (Coastal)',state:'WA',type:'Fishing',m:[C,C,C,P,O,O,P,P,C,C,C,C],note:'Opens Apr 30 coastal; quota-limited'},
+  {name:'Lingcod & Rockfish (coastal)',state:'WA',type:'Fishing',m:[C,C,O,O,O,O,O,O,O,O,C,C],note:'Mar 14 – Oct 17 coastal marine areas'},
+  {name:'Lingcod & Rockfish (Puget Sound)',state:'WA',type:'Fishing',m:[C,C,C,C,O,O,O,O,O,O,C,C],note:'May–Jun peak; year-round in some inside areas'},
+  {section:'— WASHINGTON: Shellfish —'},
+  {name:'Dungeness Crab (Puget Sound)',state:'WA',type:'Shellfish',m:[C,C,C,C,C,P,O,O,O,O,P,C],note:'Summer–early fall; varies by area; Catch Record Card required'},
+  {name:'Razor Clams (coastal beaches)',state:'WA',type:'Shellfish',m:[C,C,O,O,C,C,C,C,C,O,O,O],note:'Select tidal events spring & fall; check biotoxin status'},
+  {name:'Oysters / Mussels / Clams (general shellfish)',state:'WA',type:'Shellfish',m:[O,O,O,O,O,O,O,O,O,O,O,O],note:'Public beaches year-round; check DOH status before harvest'},
+  {section:'— WASHINGTON: Big Game Hunting —'},
+  {name:'Black Bear',state:'WA',type:'Hunting',m:[C,C,C,C,C,C,C,O,O,O,O,C],note:'Aug 1 – Nov 15 (most GMUs); spring bear by special permit only'},
+  {name:'Deer (archery)',state:'WA',type:'Hunting',m:[C,C,C,C,C,C,C,O,O,O,C,C],note:'Mid-Aug – mid-Sep; varies by GMU'},
+  {name:'Deer (muzzleloader)',state:'WA',type:'Hunting',m:[C,C,C,C,C,C,C,C,C,O,O,C],note:'Oct general muzzleloader season'},
+  {name:'Deer (rifle / any-legal-weapon)',state:'WA',type:'Hunting',m:[C,C,C,C,C,C,C,C,C,O,O,C],note:'Oct 11 – late Nov depending on GMU & species (blacktail, whitetail, mule deer)'},
+  {name:'Elk (archery)',state:'WA',type:'Hunting',m:[C,C,C,C,C,C,C,O,O,C,C,C],note:'Aug–Sep archery'},
+  {name:'Elk (rifle / any-legal-weapon)',state:'WA',type:'Hunting',m:[C,C,C,C,C,C,C,C,C,O,O,C],note:'General rifle Oct–Nov; varies by GMU'},
+  {name:'Cougar (mountain lion)',state:'WA',type:'Hunting',m:[O,O,O,C,C,C,C,C,O,O,O,O],note:'Sep 1 – Mar 31 (or until harvest cap); tag required'},
+  {name:'Moose (controlled draw)',state:'WA',type:'Hunting',m:[C,C,C,C,C,C,C,C,C,O,O,C],note:'Oct 1 – Nov 30; special permit draw (apply Apr–May)'},
+  {name:'Bighorn Sheep (controlled draw)',state:'WA',type:'Hunting',m:[C,C,C,C,C,C,C,C,O,O,O,C],note:'Sep 15 – Nov 15; special permit'},
+  {name:'Mountain Goat (controlled draw)',state:'WA',type:'Hunting',m:[C,C,C,C,C,C,C,C,O,O,O,C],note:'Sep 1 – Nov 30; special permit'},
+  {section:'— WASHINGTON: Birds & Small Game Hunting —'},
+  {name:'Turkey (fall)',state:'WA',type:'Hunting',m:[C,C,C,C,C,C,C,C,O,O,O,O],note:'Sep 1 – Dec 31 (general fall season)'},
+  {name:'Turkey (spring)',state:'WA',type:'Hunting',m:[C,C,C,O,O,C,C,C,C,C,C,C],note:'Apr 15 – May 31, 2026'},
+  {name:'Pheasant / Quail / Grouse',state:'WA',type:'Hunting',m:[C,C,C,C,C,C,C,C,O,O,O,C],note:'Sep 15 – Jan 15; Ruffed, Sooty, Dusky, Spruce grouse; 4/day'},
+  {name:'Waterfowl (ducks)',state:'WA',type:'Hunting',m:[C,C,C,C,C,C,C,C,P,O,O,O],note:'Typically opens mid-Oct; 7 ducks/day with species limits'},
+  {name:'Waterfowl (geese)',state:'WA',type:'Hunting',m:[C,C,C,C,C,C,C,C,O,O,O,O],note:'Sep 1 – Jan; zone-specific limits'},
+  {name:'Dove',state:'WA',type:'Hunting',m:[C,C,C,C,C,C,C,C,O,O,C,C],note:'Sep 1 – Oct 30; 15/day'},
+  {name:'Trapping (furbearers)',state:'WA',type:'Hunting',m:[P,O,O,C,C,C,C,C,C,C,O,O],note:'Beaver, marten, mink, muskrat, otter; late fall – early spring'},
+  {name:'Falconry',state:'WA',type:'Hunting',m:[O,O,O,C,C,C,C,O,O,O,O,O],note:'Aug 1 – Mar 15; small game & birds'},
+  {section:'— OREGON: Freshwater Fishing —'},
+  {name:'Trout (stocked lakes)',state:'OR',type:'Fishing',m:[O,O,O,O,O,O,O,O,O,O,O,O],note:'Year-round; stocking ramps up spring & fall'},
+  {name:'Trout (rivers & streams)',state:'OR',type:'Fishing',m:[C,C,O,O,O,O,O,O,O,O,C,C],note:'Most streams open late May; some year-round; salmonfly hatch on Deschutes May'},
+  {name:'Steelhead (winter)',state:'OR',type:'Fishing',m:[O,O,O,P,C,C,C,C,C,C,C,O],note:'Peak Dec–Mar; Sandy, Clackamas, Wilson, Nestucca rivers'},
+  {name:'Steelhead (summer)',state:'OR',type:'Fishing',m:[C,C,C,O,O,O,O,O,O,C,C,C],note:'Apr–Sep; John Day, Grande Ronde, Deschutes rivers'},
+  {name:'Salmon (spring Chinook)',state:'OR',type:'Fishing',m:[C,C,O,O,O,O,P,C,C,C,C,C],note:'Rogue, Willamette, Umpqua rivers Mar–Jul; peak May–Jun'},
+  {name:'Salmon (ocean / coastal bays)',state:'OR',type:'Fishing',m:[C,C,P,P,P,O,O,O,O,P,C,C],note:'Ocean opens ~Mar 15 Cape Falcon north; Coho/Chinook Jun–Sep; Buoy 10 Aug–Sep'},
+  {name:'Albacore Tuna (offshore)',state:'OR',type:'Fishing',m:[C,C,C,C,C,C,O,O,O,C,C,C],note:'Jul–Sep; 15+ miles offshore; best in Aug'},
+  {name:'Bass (largemouth/smallmouth)',state:'OR',type:'Fishing',m:[C,C,C,O,O,O,O,O,O,O,C,C],note:'Apr–Oct peak; spawn in spring; warmwater lakes & rivers'},
+  {name:'Walleye',state:'OR',type:'Fishing',m:[C,C,C,C,O,O,O,C,C,C,C,C],note:'Post-spawn peak May–Jun; Dalles Pool, Columbia'},
+  {name:'Sturgeon (Columbia)',state:'OR',type:'Fishing',m:[O,O,O,O,O,O,O,C,C,C,O,O],note:'C&R year-round; retention windows vary; improve Feb–Mar, May–Jul'},
+  {section:'— OREGON: Saltwater Fishing —'},
+  {name:'Halibut (ocean)',state:'OR',type:'Fishing',m:[C,C,C,P,O,P,C,P,P,C,C,C],note:'Season structured by subarea & quota; summer all-depth openings in Aug'},
+  {name:'Lingcod & Rockfish (ocean)',state:'OR',type:'Fishing',m:[O,O,O,O,O,O,O,O,O,O,O,O],note:'Year-round jetty/surf; best late spring–summer for lingcod'},
+  {section:'— OREGON: Shellfish —'},
+  {name:'Dungeness Crab (coastal)',state:'OR',type:'Shellfish',m:[C,C,C,C,C,C,O,O,O,O,P,C],note:'Jul–Oct peak in coastal bays; add crab pots on Astoria salmon trips Sep'},
+  {name:'Razor Clams / Cockles',state:'OR',type:'Shellfish',m:[O,O,O,P,C,C,C,C,C,C,O,O],note:'Select coastal beaches; check biotoxin status before every dig'},
+  {section:'— OREGON: Big Game Hunting —'},
+  {name:'Black Bear (fall)',state:'OR',type:'Hunting',m:[C,C,C,C,C,C,C,O,O,O,O,C],note:'Aug 1 – Dec 31 western OR; Sep 15 – Oct 31 some eastern units'},
+  {name:'Black Bear (spring controlled)',state:'OR',type:'Hunting',m:[C,C,C,O,O,C,C,C,C,C,C,C],note:'Apr–May by controlled draw; apply by Feb 10'},
+  {name:'Deer – Blacktail (archery, W. OR)',state:'OR',type:'Hunting',m:[C,C,C,C,C,C,C,O,O,C,C,C],note:'Aug 29 – Sep 27 (general archery Western OR)'},
+  {name:'Deer – any-legal-weapon (W. OR)',state:'OR',type:'Hunting',m:[C,C,C,C,C,C,C,C,C,O,O,C],note:'Oct–Nov general rifle; West Cascade tag'},
+  {name:'Deer – mule deer (E. OR controlled)',state:'OR',type:'Hunting',m:[C,C,C,C,C,C,C,C,O,O,O,C],note:'Controlled hunt; Aug–Nov depending on unit; new Deer Hunt Area structure 2026'},
+  {name:'Elk (archery, W. OR)',state:'OR',type:'Hunting',m:[C,C,C,C,C,C,C,O,O,C,C,C],note:'Aug 30 – Sep 28 general archery'},
+  {name:'Elk (rifle, W. Cascade)',state:'OR',type:'Hunting',m:[C,C,C,C,C,C,C,C,C,C,O,C],note:'Nov 7–13 West Cascade any-legal-weapon'},
+  {name:'Elk (rifle, Rocky Mtn E. OR)',state:'OR',type:'Hunting',m:[C,C,C,C,C,C,C,C,C,C,O,C],note:'Nov 8–16 (1st season); Nov 7–15 (2nd season)'},
+  {name:'Elk (antlerless damage tag)',state:'OR',type:'Hunting',m:[C,C,C,C,C,C,C,C,C,C,O,O],note:'Nov 1 – Jan 31 in designated damage areas'},
+  {name:'Cougar',state:'OR',type:'Hunting',m:[O,O,O,O,O,O,O,O,O,O,O,O],note:'Year-round Jan 1 – Dec 31; no bag limit; dogs banned; tag required'},
+  {name:'Pronghorn Antelope (controlled)',state:'OR',type:'Hunting',m:[C,C,C,C,C,C,C,O,O,O,C,C],note:'Late Aug – Oct; draw only; eastern OR high desert'},
+  {name:'Bighorn Sheep (controlled)',state:'OR',type:'Hunting',m:[C,C,C,C,C,C,C,C,O,O,O,C],note:'Sep–Nov; once-in-a-lifetime permit'},
+  {name:'Rocky Mountain Goat (controlled)',state:'OR',type:'Hunting',m:[C,C,C,C,C,C,C,C,O,O,O,C],note:'Sep–Nov; once-in-a-lifetime permit'},
+  {section:'— OREGON: Birds & Small Game Hunting —'},
+  {name:'Turkey (spring)',state:'OR',type:'Hunting',m:[C,C,C,O,O,C,C,C,C,C,C,C],note:'Mid-Apr – late May; over-the-counter western OR'},
+  {name:'Turkey (fall, W. Oregon)',state:'OR',type:'Hunting',m:[C,C,C,C,C,C,C,C,O,O,O,O,O],note:'Sep 1 – Jan 31; 2 tags max western OR'},
+  {name:'Turkey (fall, E. Oregon)',state:'OR',type:'Hunting',m:[C,C,C,C,C,C,C,C,C,O,O,O],note:'Oct 12 – Jan 31 (Nov–Dec private land only in many units)'},
+  {name:'Pheasant (rooster)',state:'OR',type:'Hunting',m:[C,C,C,C,C,C,C,C,C,O,O,O],note:'Oct 12 – Dec 31'},
+  {name:'Chukar & Hungarian Partridge',state:'OR',type:'Hunting',m:[C,C,C,C,C,C,C,C,C,O,O,O],note:'Oct 12 – Jan 31'},
+  {name:'Quail (western OR)',state:'OR',type:'Hunting',m:[O,C,C,C,C,C,C,C,O,O,O,O],note:'Sep 1 – Jan 31'},
+  {name:'Quail (eastern OR)',state:'OR',type:'Hunting',m:[C,C,C,C,C,C,C,C,C,O,O,O],note:'Oct 12 – Jan 31'},
+  {name:'Waterfowl (ducks)',state:'OR',type:'Hunting',m:[C,C,C,C,C,C,C,C,C,O,O,O],note:'Oct – Jan on Pacific Flyway; Sauvie Island world-class'},
+  {name:'Waterfowl (geese)',state:'OR',type:'Hunting',m:[P,C,C,C,C,C,C,C,C,O,O,O],note:'Sep – Jan; some extended goose seasons into Feb/Mar select areas'},
+  {name:'Dove',state:'OR',type:'Hunting',m:[C,C,C,C,C,C,C,O,O,O,C,C],note:'Aug 1 – Dec 31; mourning dove'},
+  {name:'Coyote (predator)',state:'OR',type:'Hunting',m:[O,O,O,O,O,O,O,O,O,O,O,O],note:'Year-round; no tag or bag limit; predator management'},
+];
+
+let filterState='all';
+
+function cell(val){
+  if(val===O) return '<td><span class="chip open">✓</span></td>';
+  if(val===P) return '<td><span class="chip partial">P</span></td>';
+  return '<td><span class="chip closed">·</span></td>';
+}
+
+function render(){
+  const tbody=document.getElementById('tbody');
+  tbody.innerHTML='';
+  rows.forEach(r=>{
+    if(r.section!==undefined){
+      const stateKey=r.section.includes('WASHINGTON')?'WA':r.section.includes('OREGON')?'OR':'';
+      if(filterState==='WA'&&stateKey==='OR') return;
+      if(filterState==='OR'&&stateKey==='WA') return;
+      if(filterState==='Fishing'||filterState==='Hunting'||filterState==='Shellfish'){
+        const sType=r.section.includes('Freshwater')||r.section.includes('Saltwater')?'Fishing':r.section.includes('Big Game')||r.section.includes('Birds')?'Hunting':r.section.includes('Shellfish')?'Shellfish':'';
+        if(sType&&sType!==filterState) return;
+      }
+      const tr=document.createElement('tr');
+      tr.className='sep';
+      tr.innerHTML=`<td colspan="13">${r.section}</td>`;
+      tbody.appendChild(tr);
+      return;
+    }
+    if(filterState==='WA'&&r.state!=='WA') return;
+    if(filterState==='OR'&&r.state!=='OR') return;
+    if(filterState==='Fishing'&&r.type!=='Fishing') return;
+    if(filterState==='Hunting'&&r.type!=='Hunting') return;
+    if(filterState==='Shellfish'&&r.type!=='Shellfish') return;
+    const tr=document.createElement('tr');
+    const badge=r.state==='WA'?'<span class="state-badge wa">WA</span>':'<span class="state-badge or">OR</span>';
+    tr.innerHTML=`<td class="name">${badge}${r.name}</td>${r.m.map(cell).join('')}`;
+    tr.title=r.note||'';
+    tbody.appendChild(tr);
+  });
+}
+
+function filter(f,btn){
+  filterState=f;
+  document.querySelectorAll('.btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  render();
+}
+
+render();
+</script>
