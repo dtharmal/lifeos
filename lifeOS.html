@@ -12,62 +12,39 @@
 html { font-size: 16px; }
 body {
   font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif;
-  background: #fff;
-  color: #1a1a1a;
-  max-width: 600px;
-  margin: 0 auto;
+  background: #fff; color: #1a1a1a;
+  max-width: 600px; margin: 0 auto;
   padding-top: max(1rem, env(safe-area-inset-top));
   padding-left: max(1rem, env(safe-area-inset-left));
   padding-right: max(1rem, env(safe-area-inset-right));
   padding-bottom: max(2rem, env(safe-area-inset-bottom));
   -webkit-overflow-scrolling: touch;
 }
-
-/* ── VIEWS ── */
 .view { display: none; }
 .view.visible { display: block; }
-
-/* ── TOP NAV ── */
-.nav { display: flex; gap: 6px; margin-bottom: 1.25rem; }
-.nav-btn {
-  flex: 1; padding: 11px 4px;
-  border: 0.5px solid #ddd; border-radius: 10px;
-  background: transparent; color: #888;
-  font-size: 14px; font-family: inherit;
-  cursor: pointer; text-align: center;
-  min-height: 44px;
-}
-.nav-btn.active { background: #f4f4f2; color: #1a1a1a; font-weight: 600; border-color: #bbb; }
-
-/* ── PAGES ── */
 .page { display: none; }
 .page.visible { display: block; }
-
-/* ── TRAINING HEADER ── */
-.train-header { display: flex; align-items: center; gap: 10px; margin-bottom: 1.25rem; }
-.back-btn {
-  width: 44px; height: 44px; border-radius: 50%;
-  border: 0.5px solid #ddd; background: transparent;
-  cursor: pointer; display: flex; align-items: center; justify-content: center;
-  flex-shrink: 0;
-}
-.back-btn svg { width: 18px; height: 18px; }
-.train-nav { display: flex; gap: 5px; flex: 1; flex-wrap: wrap; }
-.train-btn {
-  flex: 1; min-width: 52px; padding: 10px 3px;
-  border: 0.5px solid #ddd; border-radius: 8px;
-  background: transparent; color: #888;
-  font-size: 12px; font-family: inherit;
-  cursor: pointer; text-align: center;
-  min-height: 44px;
-}
-.train-btn.active { background: #f4f4f2; color: #1a1a1a; font-weight: 600; border-color: #bbb; }
-
-/* ── TRAIN PAGES ── */
 .train-page { display: none; }
 .train-page.visible { display: block; }
+.tier-section { display: none; }
+.tier-section.visible { display: block; }
+.mob-phase { display: none; }
+.mob-phase.visible { display: block; }
 
-/* ── ROUTINE PILLS ── */
+/* NAV */
+.nav { display: flex; gap: 6px; margin-bottom: 1.25rem; }
+.nav-btn { flex: 1; padding: 11px 4px; border: 0.5px solid #ddd; border-radius: 10px; background: transparent; color: #888; font-size: 14px; font-family: inherit; cursor: pointer; text-align: center; min-height: 44px; }
+.nav-btn.active { background: #f4f4f2; color: #1a1a1a; font-weight: 600; border-color: #bbb; }
+
+/* TRAINING HEADER */
+.train-header { display: flex; align-items: center; gap: 10px; margin-bottom: 1.25rem; }
+.back-btn { width: 44px; height: 44px; border-radius: 50%; border: 0.5px solid #ddd; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.back-btn svg { width: 18px; height: 18px; }
+.train-nav { display: flex; gap: 5px; flex: 1; flex-wrap: wrap; }
+.train-btn { flex: 1; min-width: 52px; padding: 10px 3px; border: 0.5px solid #ddd; border-radius: 8px; background: transparent; color: #888; font-size: 11px; font-family: inherit; cursor: pointer; text-align: center; min-height: 44px; }
+.train-btn.active { background: #f4f4f2; color: #1a1a1a; font-weight: 600; border-color: #bbb; }
+
+/* PILLS */
 .r-block { display: flex; gap: 12px; margin-bottom: 10px; align-items: flex-start; }
 .r-time { width: 64px; flex-shrink: 0; padding-top: 13px; font-size: 12px; color: #888; font-weight: 500; }
 .pill { flex: 1; border-radius: 10px; padding: 11px 14px; border: 0.5px solid #e0e0e0; }
@@ -77,55 +54,38 @@ body {
 .rtag { display: inline-block; font-size: 11px; font-weight: 500; border-radius: 4px; padding: 2px 7px; margin-top: 5px; margin-right: 4px; }
 .train-cta { font-size: 12px; color: #085041; font-weight: 500; margin-top: 6px; display: flex; align-items: center; gap: 4px; }
 .train-cta::after { content: '→'; }
+.rest-cta { font-size: 12px; color: #3C3489; font-weight: 500; margin-top: 6px; display: flex; align-items: center; gap: 4px; }
+.rest-cta::after { content: '→'; }
 
-.water        { background:#E6F1FB; border-color:#B5D4F4; }
-.water        .pill-title { color:#042C53; } .water        .pill-sub { color:#0C447C; }
-.journal-pill { background:#EEEDFE; border-color:#CECBF6; }
-.journal-pill .pill-title { color:#26215C; } .journal-pill .pill-sub { color:#3C3489; }
-.move         { background:#E1F5EE; border-color:#9FE1CB; cursor:pointer; }
-.move         .pill-title { color:#085041; } .move         .pill-sub { color:#0F6E56; }
-.cold         { background:#E6F1FB; border-color:#B5D4F4; }
-.cold         .pill-title { color:#042C53; } .cold         .pill-sub { color:#0C447C; }
-.coffee-pill  { background:#FAEEDA; border-color:#FAC775; }
-.coffee-pill  .pill-title { color:#412402; } .coffee-pill  .pill-sub { color:#633806; }
-.commute      { background:#EEEDFE; border-color:#CECBF6; }
-.commute      .pill-title { color:#26215C; } .commute      .pill-sub { color:#3C3489; }
-.home-pill    { background:#E1F5EE; border-color:#9FE1CB; }
-.home-pill    .pill-title { color:#085041; } .home-pill    .pill-sub { color:#0F6E56; }
-.cook         { background:#FAEEDA; border-color:#FAC775; }
-.cook         .pill-title { color:#412402; } .cook         .pill-sub { color:#633806; }
-.couple       { background:#FBEAF0; border-color:#F4C0D1; }
-.couple       .pill-title { color:#4B1528; } .couple       .pill-sub { color:#72243E; }
-.screens      { background:#FCEBEB; border-color:#F7C1C1; }
-.screens      .pill-title { color:#501313; } .screens      .pill-sub { color:#791F1F; }
-.prep         { background:#F1EFE8; border-color:#D3D1C7; }
-.prep         .pill-title { color:#2C2C2A; } .prep         .pill-sub { color:#5F5E5A; }
-.sleep        { background:#EEEDFE; border-color:#CECBF6; }
-.sleep        .pill-title { color:#26215C; } .sleep        .pill-sub { color:#3C3489; }
+.water        { background:#E6F1FB; border-color:#B5D4F4; } .water .pill-title { color:#042C53; } .water .pill-sub { color:#0C447C; }
+.journal-pill { background:#EEEDFE; border-color:#CECBF6; } .journal-pill .pill-title { color:#26215C; } .journal-pill .pill-sub { color:#3C3489; }
+.move         { background:#E1F5EE; border-color:#9FE1CB; cursor:pointer; } .move .pill-title { color:#085041; } .move .pill-sub { color:#0F6E56; }
+.rest-pill    { background:#EEEDFE; border-color:#CECBF6; cursor:pointer; } .rest-pill .pill-title { color:#26215C; } .rest-pill .pill-sub { color:#3C3489; }
+.cold         { background:#E6F1FB; border-color:#B5D4F4; } .cold .pill-title { color:#042C53; } .cold .pill-sub { color:#0C447C; }
+.coffee-pill  { background:#FAEEDA; border-color:#FAC775; } .coffee-pill .pill-title { color:#412402; } .coffee-pill .pill-sub { color:#633806; }
+.commute      { background:#EEEDFE; border-color:#CECBF6; } .commute .pill-title { color:#26215C; } .commute .pill-sub { color:#3C3489; }
+.home-pill    { background:#E1F5EE; border-color:#9FE1CB; } .home-pill .pill-title { color:#085041; } .home-pill .pill-sub { color:#0F6E56; }
+.cook         { background:#FAEEDA; border-color:#FAC775; } .cook .pill-title { color:#412402; } .cook .pill-sub { color:#633806; }
+.couple       { background:#FBEAF0; border-color:#F4C0D1; } .couple .pill-title { color:#4B1528; } .couple .pill-sub { color:#72243E; }
+.screens      { background:#FCEBEB; border-color:#F7C1C1; } .screens .pill-title { color:#501313; } .screens .pill-sub { color:#791F1F; }
+.prep         { background:#F1EFE8; border-color:#D3D1C7; } .prep .pill-title { color:#2C2C2A; } .prep .pill-sub { color:#5F5E5A; }
+.sleep        { background:#EEEDFE; border-color:#CECBF6; } .sleep .pill-title { color:#26215C; } .sleep .pill-sub { color:#3C3489; }
 
-.rtag-cortisol { background:#E1F5EE; color:#085041; }
-.rtag-reward   { background:#FAEEDA; color:#412402; }
-.rtag-huberman { background:#EEEDFE; color:#26215C; }
-.rtag-stop     { background:#FCEBEB; color:#791F1F; }
-.rtag-rule     { background:#EEEDFE; color:#3C3489; }
-.rtag-protected{ background:#FBEAF0; color:#72243E; }
-.rtag-anchor   { background:#FCEBEB; color:#791F1F; }
-.rtag-merge    { background:#FAEEDA; color:#633806; }
-.rtag-drop     { background:#FCEBEB; color:#791F1F; }
-.rtag-floor    { background:#FCEBEB; color:#791F1F; }
+.rtag-cortisol  { background:#E1F5EE; color:#085041; }
+.rtag-reward    { background:#FAEEDA; color:#412402; }
+.rtag-huberman  { background:#EEEDFE; color:#26215C; }
+.rtag-stop      { background:#FCEBEB; color:#791F1F; }
+.rtag-rule      { background:#EEEDFE; color:#3C3489; }
+.rtag-protected { background:#FBEAF0; color:#72243E; }
+.rtag-anchor    { background:#FCEBEB; color:#791F1F; }
+.rtag-merge     { background:#FAEEDA; color:#633806; }
+.rtag-drop      { background:#FCEBEB; color:#791F1F; }
+.rtag-floor     { background:#FCEBEB; color:#791F1F; }
 
-/* ── NIGHT TIERS ── */
+/* NIGHT */
 .sub-toggle { display: flex; gap: 6px; margin-bottom: 1.25rem; }
-.sub-btn {
-  flex: 1; padding: 10px 4px;
-  border: 0.5px solid #ddd; border-radius: 8px;
-  background: transparent; color: #888;
-  font-size: 12px; font-family: inherit;
-  cursor: pointer; text-align: center; min-height: 44px;
-}
+.sub-btn { flex: 1; padding: 10px 4px; border: 0.5px solid #ddd; border-radius: 8px; background: transparent; color: #888; font-size: 12px; font-family: inherit; cursor: pointer; text-align: center; min-height: 44px; }
 .sub-btn.active { background: #f4f4f2; color: #1a1a1a; font-weight: 600; border-color: #bbb; }
-.tier-section { display: none; }
-.tier-section.visible { display: block; }
 .tier-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 12px; padding: 6px 12px; border-radius: 6px; display: inline-block; }
 .tier-label.green { background:#E1F5EE; color:#085041; }
 .tier-label.amber { background:#FAEEDA; color:#412402; }
@@ -136,7 +96,7 @@ body {
 .rule-top { font-size:13px; font-weight:600; color:#1a1a1a; }
 .rule-sub { font-size:11px; color:#888; margin-top:2px; }
 
-/* ── JOURNAL ── */
+/* JOURNAL */
 .journal-card { border:0.5px solid #e0e0e0; border-radius:10px; overflow:hidden; margin-bottom:1.25rem; }
 .journal-header { background:#f4f4f2; padding:10px 14px; font-size:11px; font-weight:600; color:#888; text-transform:uppercase; letter-spacing:0.06em; }
 .journal-q { padding:14px; border-top:0.5px solid #e0e0e0; display:flex; gap:12px; align-items:flex-start; }
@@ -144,12 +104,12 @@ body {
 .q-text { font-size:15px; color:#1a1a1a; line-height:1.5; }
 .q-hint { font-size:13px; color:#aaa; margin-top:3px; }
 
-/* ── INSIGHT ── */
+/* INSIGHT */
 .insight { background:#f8f8f6; border-radius:10px; padding:1rem 1.25rem; margin-top:1.25rem; }
 .insight-label { font-size:11px; font-weight:600; color:#aaa; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:8px; }
 .insight-text { font-size:13px; color:#555; line-height:1.6; }
 
-/* ── TRAINING ── */
+/* TRAINING */
 .day-header { margin-bottom:1.25rem; }
 .day-title { font-size:18px; font-weight:600; color:#1a1a1a; }
 .day-sub { font-size:13px; color:#888; margin-top:3px; }
@@ -157,27 +117,17 @@ body {
 .phase-label { font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:0.06em; color:#aaa; margin-bottom:6px; display:flex; align-items:center; gap:8px; }
 .phase-label::after { content:''; flex:1; height:0.5px; background:#ebebeb; }
 
-/* EXERCISE ROW — taller touch target */
 .ex-row { display:flex; gap:12px; align-items:flex-start; padding:12px 0; border-bottom:0.5px solid #f0f0f0; transition:opacity 0.2s; }
 .ex-row:last-child { border-bottom:none; }
 .ex-row.done { opacity:0.4; }
 .ex-row.done .ex-name { text-decoration:line-through; }
-
-/* 44pt touch target for circles */
-.check-circle {
-  width: 44px; height: 44px; border-radius: 50%;
-  border: 2px solid #ddd;
-  flex-shrink: 0; cursor: pointer;
-  display: flex; align-items: center; justify-content: center;
-  margin-top: 0; transition: all 0.15s; background: transparent;
-}
-.check-circle.checked { background: #1a1a1a; border-color: #1a1a1a; }
+.check-circle { width:44px; height:44px; border-radius:50%; border:2px solid #ddd; flex-shrink:0; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:all 0.15s; background:transparent; }
+.check-circle.checked { background:#1a1a1a; border-color:#1a1a1a; }
 .check-circle.checked::after { content:''; width:10px; height:6px; border-left:2px solid #fff; border-bottom:2px solid #fff; transform:rotate(-45deg) translateY(-1px); display:block; }
-
-.ex-main { flex:1; padding-top: 10px; }
+.ex-main { flex:1; padding-top:10px; }
 .ex-name { font-size:15px; font-weight:600; color:#1a1a1a; }
 .ex-detail { font-size:13px; color:#888; margin-top:3px; line-height:1.5; }
-.tag-row { margin-top:5px; display:flex; flex-wrap:wrap; gap:4px; align-items:center; }
+.tag-row { margin-top:5px; display:flex; flex-wrap:wrap; gap:4px; }
 .tag { font-size:11px; font-weight:500; border-radius:4px; padding:2px 6px; }
 .tag-cable { background:#E6F1FB; color:#0C447C; }
 .tag-smith { background:#E1F5EE; color:#085041; }
@@ -185,70 +135,81 @@ body {
 .tag-bw    { background:#EEEDFE; color:#3C3489; }
 .tag-land  { background:#FBEAF0; color:#72243E; }
 .tag-key   { background:#FCEBEB; color:#791F1F; }
+.tag-mob   { background:#E1F5EE; color:#085041; }
 
-/* Weight input — 16px font prevents iOS zoom */
 .weight-row { display:flex; align-items:center; gap:8px; margin-top:8px; }
-.weight-input {
-  width: 72px; padding: 7px 10px;
-  border: 0.5px solid #ddd; border-radius: 8px;
-  font-size: 16px; /* critical — prevents iOS zoom */
-  font-family: inherit;
-  color: #1a1a1a; background: #fafafa;
-}
-.weight-input:focus { outline: none; border-color: #bbb; background: #fff; }
-.weight-unit { font-size: 13px; color: #aaa; }
-.weight-saved { font-size: 11px; color: #5DCAA5; margin-left: 4px; opacity: 0; transition: opacity 0.3s; }
-.weight-saved.show { opacity: 1; }
-
+.weight-input { width:72px; padding:7px 10px; border:0.5px solid #ddd; border-radius:8px; font-size:16px; font-family:inherit; color:#1a1a1a; background:#fafafa; }
+.weight-input:focus { outline:none; border-color:#bbb; background:#fff; }
+.weight-unit { font-size:13px; color:#aaa; }
+.weight-saved { font-size:11px; color:#5DCAA5; margin-left:4px; opacity:0; transition:opacity 0.3s; }
+.weight-saved.show { opacity:1; }
 .ex-sets { flex-shrink:0; text-align:right; padding-top:10px; }
 .sets-num { font-size:15px; font-weight:600; color:#1a1a1a; white-space:nowrap; }
 .sets-label { font-size:11px; color:#aaa; margin-top:1px; }
 
-/* Mob rows — also 44pt */
 .mob-row { display:flex; gap:12px; align-items:center; padding:8px 0; border-bottom:0.5px solid #f0f0f0; min-height:44px; }
 .mob-row:last-child { border-bottom:none; }
 .mob-row.done { opacity:0.4; }
-.mob-check {
-  width: 36px; height: 36px; border-radius: 50%;
-  border: 2px solid #ddd; flex-shrink: 0;
-  cursor: pointer; display: flex; align-items: center; justify-content: center;
-  transition: all 0.15s; background: transparent;
-}
-.mob-check.checked { background: #1a1a1a; border-color: #1a1a1a; }
+.mob-check { width:36px; height:36px; border-radius:50%; border:2px solid #ddd; flex-shrink:0; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:all 0.15s; background:transparent; }
+.mob-check.checked { background:#1a1a1a; border-color:#1a1a1a; }
 .mob-check.checked::after { content:''; width:8px; height:5px; border-left:2px solid #fff; border-bottom:2px solid #fff; transform:rotate(-45deg) translateY(-1px); display:block; }
 .mob-name { font-size:14px; color:#1a1a1a; flex:1; line-height:1.4; }
 .mob-detail { font-size:12px; color:#888; margin-top:2px; }
 .mob-reps { font-size:12px; color:#aaa; flex-shrink:0; white-space:nowrap; }
 
-/* Progress */
 .progress-wrap { margin-bottom:1.25rem; }
 .progress-bar-bg { background:#f0f0f0; border-radius:99px; height:6px; overflow:hidden; }
 .progress-bar-fill { height:100%; border-radius:99px; background:#1a1a1a; transition:width 0.3s; }
 .progress-label { font-size:12px; color:#888; margin-top:5px; }
 .reset-btn { font-size:12px; color:#aaa; background:transparent; border:0.5px solid #e0e0e0; border-radius:6px; padding:6px 12px; cursor:pointer; float:right; font-family:inherit; min-height:32px; }
 
-/* Week grid */
 .week-grid { display:grid; grid-template-columns:repeat(7,1fr); gap:5px; margin-bottom:1.25rem; }
 .day-cell { text-align:center; padding:10px 2px; border-radius:8px; border:0.5px solid #e8e8e8; min-height:54px; display:flex; flex-direction:column; align-items:center; justify-content:center; }
 .day-cell.train { background:#E1F5EE; border-color:#9FE1CB; cursor:pointer; }
-.day-cell.rest  { background:#f4f4f2; border-color:#e0e0e0; }
-.day-cell.flex  { background:#FAEEDA; border-color:#FAC775; }
+.day-cell.rest-day { background:#EEEDFE; border-color:#CECBF6; cursor:pointer; }
+.day-cell.off { background:#f4f4f2; border-color:#e0e0e0; }
+.day-cell.flex-day { background:#FAEEDA; border-color:#FAC775; }
 .dc-name { font-size:10px; color:#888; }
 .dc-type { font-size:11px; font-weight:600; margin-top:2px; }
 .day-cell.train .dc-type { color:#085041; }
-.day-cell.rest  .dc-type { color:#888; }
-.day-cell.flex  .dc-type { color:#633806; }
+.day-cell.rest-day .dc-type { color:#3C3489; }
+.day-cell.off .dc-type { color:#888; }
+.day-cell.flex-day .dc-type { color:#633806; }
 
 .prog-card { border:0.5px solid #e8e8e8; border-radius:10px; padding:13px 14px; margin-bottom:8px; }
 .prog-title { font-size:15px; font-weight:600; color:#1a1a1a; margin-bottom:4px; }
 .prog-body { font-size:13px; color:#555; line-height:1.6; }
+
+/* MOBILITY FLOW */
+.mob-section-toggle { display:flex; gap:6px; margin-bottom:1.25rem; }
+.mob-section-btn { flex:1; padding:10px 4px; border:0.5px solid #ddd; border-radius:8px; background:transparent; color:#888; font-size:12px; font-family:inherit; cursor:pointer; text-align:center; min-height:44px; line-height:1.3; }
+.mob-section-btn.active { background:#f4f4f2; color:#1a1a1a; font-weight:600; border-color:#bbb; }
+
+.flow-ex { display:flex; gap:12px; align-items:flex-start; padding:12px 0; border-bottom:0.5px solid #f0f0f0; transition:opacity 0.2s; }
+.flow-ex:last-child { border-bottom:none; }
+.flow-ex.done { opacity:0.4; }
+.flow-ex.done .flow-name { text-decoration:line-through; }
+.flow-check { width:44px; height:44px; border-radius:50%; border:2px solid #ddd; flex-shrink:0; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:all 0.15s; background:transparent; }
+.flow-check.checked { background:#1a1a1a; border-color:#1a1a1a; }
+.flow-check.checked::after { content:''; width:10px; height:6px; border-left:2px solid #fff; border-bottom:2px solid #fff; transform:rotate(-45deg) translateY(-1px); display:block; }
+.flow-body { flex:1; padding-top:10px; }
+.flow-name { font-size:15px; font-weight:600; color:#1a1a1a; }
+.flow-cue { font-size:13px; color:#888; margin-top:3px; line-height:1.5; }
+.flow-meta { display:flex; gap:8px; margin-top:6px; align-items:center; flex-wrap:wrap; }
+.flow-time { font-size:12px; font-weight:500; color:#3C3489; background:#EEEDFE; border-radius:4px; padding:2px 7px; }
+.flow-pos { font-size:11px; color:#aaa; }
+
+.focus-tag { display:inline-block; font-size:11px; font-weight:500; border-radius:4px; padding:2px 7px; margin-right:4px; margin-bottom:4px; }
+.focus-spine { background:#EEEDFE; color:#3C3489; }
+.focus-hip { background:#FBEAF0; color:#72243E; }
+.focus-ham { background:#E1F5EE; color:#085041; }
+.focus-ankle { background:#FAEEDA; color:#633806; }
+.focus-thoracic { background:#E6F1FB; color:#0C447C; }
 </style>
 </head>
 <body>
 
-<!-- ════════════════════
-     MASTER VIEW
-════════════════════ -->
+<!-- ════════════ MASTER VIEW ════════════ -->
 <div class="view visible" id="view-master">
   <div class="nav">
     <button class="nav-btn active" onclick="showPage('morning',this)">Morning</button>
@@ -260,11 +221,12 @@ body {
   <div class="page visible" id="morning">
     <div class="r-block"><div class="r-time">5:00 AM</div><div class="pill water"><span class="dur">5 min</span><div class="pill-title">Wake + 500ml water</div><div class="pill-sub">Bottle on nightstand, prepped the night before. Concentrace drops optional. No phone.</div><span class="rtag rtag-cortisol">cortisol rising</span></div></div>
     <div class="r-block"><div class="r-time">5:05 AM</div><div class="pill journal-pill"><span class="dur">10 min</span><div class="pill-title">Journal</div><div class="pill-sub">3 prompts. Gratitude → today's win → release yesterday. Pen and paper.</div><span class="rtag rtag-cortisol">peak cortisol window</span></div></div>
-    <div class="r-block"><div class="r-time">5:15 AM</div><div class="pill move" onclick="goToTraining()"><span class="dur">40 min</span><div class="pill-title">Train</div><div class="pill-sub">Cable machine + dumbbells. Motivational podcast in. Cortisol + adrenaline is your pre-workout.</div><div class="train-cta">Open training program</div></div></div>
+    <div class="r-block"><div class="r-time">5:15 AM</div><div class="pill move" onclick="goToTraining()"><span class="dur">40 min</span><div class="pill-title">Train</div><div class="pill-sub">Mon, Tue, Thu, Sat — cable machine + dumbbells. Podcast in.</div><div class="train-cta">Open training program</div></div></div>
+    <div class="r-block"><div class="r-time">5:15 AM</div><div class="pill rest-pill" onclick="goToMobility()"><span class="dur">25 min</span><div class="pill-title">Mobility flow</div><div class="pill-sub">Wed, Fri — spine, hips, hamstrings, ankles. Active recovery that compounds.</div><div class="rest-cta">Open mobility flow</div></div></div>
     <div class="r-block"><div class="r-time">5:55 AM</div><div class="pill cold"><span class="dur">10 min</span><div class="pill-title">Cold shower</div><div class="pill-sub">Warm rinse to start, finish with 2 min cold. Dopamine spike locks in activation.</div></div></div>
     <div class="r-block"><div class="r-time">6:05 AM</div><div class="pill coffee-pill"><span class="dur">35 min</span><div class="pill-title">Brew V60 + get ready</div><div class="pill-sub">Grind and bloom while getting dressed. Sip while finishing up. The reward.</div><span class="rtag rtag-reward">~65 min post-wake</span> <span class="rtag rtag-huberman">caffeine window open</span></div></div>
-    <div class="r-block"><div class="r-time">6:42 AM</div><div class="pill commute"><span class="dur">33 min</span><div class="pill-title">Walk → shuttle</div><div class="pill-sub">Podcast continues here. Your knowledge input window. Morning stays clean.</div></div></div>
-    <div class="insight"><div class="insight-label">Design logic</div><div class="insight-text">102 minutes, zero wasted time. No caffeine until cortisol has peaked and training is done — the V60 becomes a reward, not a crutch. Cold shower handles 5 AM activation. The walk absorbs the podcast so the morning stays input-free and intentional.</div></div>
+    <div class="r-block"><div class="r-time">6:42 AM</div><div class="pill commute"><span class="dur">33 min</span><div class="pill-title">Walk → shuttle</div><div class="pill-sub">Podcast + morning light. Your knowledge + circadian input window.</div></div></div>
+    <div class="insight"><div class="insight-label">Rest day note</div><div class="insight-text">Sunday is a genuine rest day — sleep in if your body wants it, skip the 5 AM alarm. The other six days share the same bookends: water, journal, cold shower, V60. Only the 5:15 slot changes between train and mobility.</div></div>
   </div>
 
   <!-- NIGHT -->
@@ -280,7 +242,7 @@ body {
       <div class="r-block"><div class="r-time">5:00 PM</div><div class="pill home-pill"><span class="dur">30 min</span><div class="pill-title">Home + hard shutdown</div><div class="pill-sub">Change clothes immediately. Slack off. Work is done.</div><span class="rtag rtag-stop">no Slack after this</span></div></div>
       <div class="r-block"><div class="r-time">5:30 PM</div><div class="pill cook"><span class="dur">60 min</span><div class="pill-title">Cook + eat dinner</div><div class="pill-sub">Done eating by 6:30 PM. Cook together when you can.</div><span class="rtag rtag-rule">3h rule</span></div></div>
       <div class="r-block"><div class="r-time">6:30 PM</div><div class="pill couple"><span class="dur">2 hrs</span><div class="pill-title">Wife + TV / decompress</div><div class="pill-sub">Full two hours. No phone guilt-checking. Last drink by 7:30.</div><span class="rtag rtag-protected">protected</span></div></div>
-      <div class="r-block"><div class="r-time">8:30 PM</div><div class="pill screens"><span class="dur">hard stop</span><div class="pill-title">Screens off</div><div class="pill-sub">8:25 PM watch alarm as 5-min warning. Phone on airplane mode. Low-stimulus buffer begins.</div><span class="rtag rtag-anchor">root anchor</span></div></div>
+      <div class="r-block"><div class="r-time">8:30 PM</div><div class="pill screens"><span class="dur">hard stop</span><div class="pill-title">Screens off</div><div class="pill-sub">8:25 watch alarm as 5-min warning. Phone on airplane mode. Low-stimulus buffer begins.</div><span class="rtag rtag-anchor">root anchor</span></div></div>
       <div class="r-block"><div class="r-time">9:00 PM</div><div class="pill prep"><span class="dur">30 min</span><div class="pill-title">Your existing routine</div><div class="pill-sub">Next-day prep → skincare → brush teeth. Outfit, bag, 500ml bottle + Concentrace, coffee gear staged.</div></div></div>
       <div class="r-block"><div class="r-time">9:30 PM</div><div class="pill sleep"><span class="dur">7.5 hrs</span><div class="pill-title">In bed → lights out → 5:00 AM</div><div class="pill-sub">Physical book if needed. Dark, cool room. This is when the morning actually starts.</div></div></div>
     </div>
@@ -322,14 +284,10 @@ body {
 </div>
 
 
-<!-- ════════════════════
-     TRAINING VIEW
-════════════════════ -->
+<!-- ════════════ TRAINING VIEW ════════════ -->
 <div class="view" id="view-training">
   <div class="train-header">
-    <button class="back-btn" onclick="goToMaster()">
-      <svg viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
-    </button>
+    <button class="back-btn" onclick="goToMaster()"><svg viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg></button>
     <div class="train-nav">
       <button class="train-btn active" onclick="showTrainPage('tp-overview',this)">Overview</button>
       <button class="train-btn" onclick="showTrainPage('tp-d1',this)">Day 1</button>
@@ -339,19 +297,18 @@ body {
     </div>
   </div>
 
-  <!-- OVERVIEW -->
   <div class="train-page visible" id="tp-overview">
     <div class="week-grid">
-      <div class="day-cell train" onclick="showTrainPage('tp-d1',document.querySelectorAll('.train-btn')[1])"><div class="dc-name">Mon</div><div class="dc-type">Push</div></div>
-      <div class="day-cell train" onclick="showTrainPage('tp-d2',document.querySelectorAll('.train-btn')[2])"><div class="dc-name">Tue</div><div class="dc-type">Squat</div></div>
-      <div class="day-cell rest"><div class="dc-name">Wed</div><div class="dc-type">Rest</div></div>
-      <div class="day-cell train" onclick="showTrainPage('tp-d3',document.querySelectorAll('.train-btn')[3])"><div class="dc-name">Thu</div><div class="dc-type">Pull</div></div>
-      <div class="day-cell rest"><div class="dc-name">Fri</div><div class="dc-type">Rest</div></div>
-      <div class="day-cell train" onclick="showTrainPage('tp-d4',document.querySelectorAll('.train-btn')[4])"><div class="dc-name">Sat</div><div class="dc-type">Hinge</div></div>
-      <div class="day-cell flex"><div class="dc-name">Sun</div><div class="dc-type">Walk</div></div>
+      <div class="day-cell train"    onclick="showTrainPage('tp-d1',document.querySelectorAll('.train-btn')[1])"><div class="dc-name">Mon</div><div class="dc-type">Push</div></div>
+      <div class="day-cell train"    onclick="showTrainPage('tp-d2',document.querySelectorAll('.train-btn')[2])"><div class="dc-name">Tue</div><div class="dc-type">Squat</div></div>
+      <div class="day-cell rest-day" onclick="goToMobility()"><div class="dc-name">Wed</div><div class="dc-type">Mobility</div></div>
+      <div class="day-cell train"    onclick="showTrainPage('tp-d3',document.querySelectorAll('.train-btn')[3])"><div class="dc-name">Thu</div><div class="dc-type">Pull</div></div>
+      <div class="day-cell rest-day" onclick="goToMobility()"><div class="dc-name">Fri</div><div class="dc-type">Mobility</div></div>
+      <div class="day-cell train"    onclick="showTrainPage('tp-d4',document.querySelectorAll('.train-btn')[4])"><div class="dc-name">Sat</div><div class="dc-type">Hinge</div></div>
+      <div class="day-cell off"><div class="dc-name">Sun</div><div class="dc-type">Rest</div></div>
     </div>
-    <div class="prog-card"><div class="prog-title">Structure</div><div class="prog-body">Upper/lower split, 4 days. Each session: 5 min mobility → 30 min lifting → 5 min cool-down. Every muscle group hits twice per week. Tap any training day to jump straight in.</div></div>
-    <div class="prog-card"><div class="prog-title">Progression</div><div class="prog-body">Linear — same exercises every week. When all reps feel clean, add weight next session. Enter your working weight on each exercise; it saves automatically to this device.</div></div>
+    <div class="prog-card"><div class="prog-title">Structure</div><div class="prog-body">Upper/lower split, 4 training days. Wed + Fri are mobility. Sun is full rest. Every muscle group hits twice per week. Tap any day above to go straight in.</div></div>
+    <div class="prog-card"><div class="prog-title">Progression</div><div class="prog-body">Linear — same exercises every week. When all reps feel clean, add weight next session. Weights save automatically to this device.</div></div>
     <div class="prog-card"><div class="prog-title">Weeks 1–2 rule</div><div class="prog-body">Stop 2 reps short of failure on every set. Build the pattern before testing the limit.</div></div>
     <div class="prog-card"><div class="prog-title">Cable weight note</div><div class="prog-body">B52 Pro has a 2:1 pulley ratio — 50 lbs on the stack = ~25 lbs felt resistance. Log the stack weight.</div></div>
   </div>
@@ -454,7 +411,159 @@ body {
   </div>
 </div>
 
+
+<!-- ════════════ MOBILITY VIEW ════════════ -->
+<div class="view" id="view-mobility">
+  <div class="train-header">
+    <button class="back-btn" onclick="goToMaster()"><svg viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg></button>
+    <div style="flex:1">
+      <div style="font-size:17px; font-weight:600; color:#1a1a1a;">Mobility flow</div>
+      <div style="font-size:13px; color:#888; margin-top:2px;">Wed + Fri · 25 min · No equipment needed</div>
+    </div>
+  </div>
+
+  <div class="progress-wrap">
+    <div class="progress-bar-bg"><div class="progress-bar-fill" id="mob-bar" style="width:0%"></div></div>
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-top:5px;">
+      <div class="progress-label" id="mob-label">0 of 10 done</div>
+      <button class="reset-btn" onclick="resetMobility()" style="float:none;">Reset</button>
+    </div>
+  </div>
+
+  <div class="mob-section-toggle">
+    <button class="mob-section-btn active" onclick="showMobSection('mf-standing',this)">Standing<br><span style="font-weight:400;color:#aaa">5 min</span></button>
+    <button class="mob-section-btn" onclick="showMobSection('mf-floor',this)">Floor<br><span style="font-weight:400;color:#aaa">15 min</span></button>
+    <button class="mob-section-btn" onclick="showMobSection('mf-finish',this)">Finish<br><span style="font-weight:400;color:#aaa">5 min</span></button>
+  </div>
+
+  <!-- STANDING -->
+  <div class="mob-phase visible" id="mf-standing">
+    <div class="phase"><div class="phase-label">Standing — 5 min · warm up the system</div>
+
+      <div class="flow-ex" id="mf-1">
+        <div class="flow-check" onclick="toggleFlow('mf-1')"></div>
+        <div class="flow-body">
+          <div class="flow-name">Cat-cow standing (spinal wave)</div>
+          <div class="flow-cue">Stand feet hip-width, hands on thighs. Round your back fully — chin to chest, tailbone tucked. Then arch fully — chest up, tailbone out. Move slowly and breathe into each position.</div>
+          <div class="flow-meta"><span class="flow-time">60 sec</span><span class="focus-tag focus-spine">lower back</span><span class="focus-tag focus-thoracic">thoracic</span></div>
+        </div>
+      </div>
+
+      <div class="flow-ex" id="mf-2">
+        <div class="flow-check" onclick="toggleFlow('mf-2')"></div>
+        <div class="flow-body">
+          <div class="flow-name">Hip circle</div>
+          <div class="flow-cue">Feet wide, hands on hips. Draw big slow circles with your pelvis — 5 each direction. Keep your upper body still. This is specifically for the hip joint capsule, not the muscles around it.</div>
+          <div class="flow-meta"><span class="flow-time">60 sec</span><span class="focus-tag focus-hip">hip joint</span></div>
+        </div>
+      </div>
+
+      <div class="flow-ex" id="mf-3">
+        <div class="flow-check" onclick="toggleFlow('mf-3')"></div>
+        <div class="flow-body">
+          <div class="flow-name">Ankle circle + heel raise</div>
+          <div class="flow-cue">Hold the wall or rack. Lift one foot slightly and draw slow circles with the ankle — 10 each direction. Then 10 slow heel raises on both feet. Ankles are the most neglected joint in lifting. Switch feet.</div>
+          <div class="flow-meta"><span class="flow-time">90 sec</span><span class="focus-tag focus-ankle">ankles</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- FLOOR -->
+  <div class="mob-phase" id="mf-floor">
+    <div class="phase"><div class="phase-label">Floor — 15 min · where the real work happens</div>
+
+      <div class="flow-ex" id="mf-4">
+        <div class="flow-check" onclick="toggleFlow('mf-4')"></div>
+        <div class="flow-body">
+          <div class="flow-name">90/90 hip stretch</div>
+          <div class="flow-cue">Sit on the floor with both legs at 90-degree angles — front shin parallel to you, back shin behind you. Sit tall. Hold for 60 sec, then switch sides. If one side is tighter, spend an extra 30 sec there. This is the single most impactful hip exercise you can do.</div>
+          <div class="flow-meta"><span class="flow-time">2 min each side</span><span class="focus-tag focus-hip">hip internal rotation</span><span class="focus-tag focus-hip">hip external rotation</span></div>
+        </div>
+      </div>
+
+      <div class="flow-ex" id="mf-5">
+        <div class="flow-check" onclick="toggleFlow('mf-5')"></div>
+        <div class="flow-body">
+          <div class="flow-name">Supine figure-4 (piriformis)</div>
+          <div class="flow-cue">Lie on your back, knees bent. Cross one ankle over the opposite knee. Flex that foot. Either stay here or pull the uncrossed leg toward your chest. You should feel a deep glute stretch. Hold 45 sec each side. The piriformis is the source of most "lower back tightness" that isn't actually the back.</div>
+          <div class="flow-meta"><span class="flow-time">45 sec each side</span><span class="focus-tag focus-hip">glute / piriformis</span><span class="focus-tag focus-spine">lower back</span></div>
+        </div>
+      </div>
+
+      <div class="flow-ex" id="mf-6">
+        <div class="flow-check" onclick="toggleFlow('mf-6')"></div>
+        <div class="flow-body">
+          <div class="flow-name">Lying hamstring stretch with strap or towel</div>
+          <div class="flow-cue">Lie on back. Loop a towel around one foot, leg straight. Gently pull the leg toward you until you feel a strong stretch in the back of the thigh — not pain. Hold 45 sec each side. The goal is elongating the muscle at rest, not just at the end of range.</div>
+          <div class="flow-meta"><span class="flow-time">45 sec each side</span><span class="focus-tag focus-ham">hamstrings</span></div>
+        </div>
+      </div>
+
+      <div class="flow-ex" id="mf-7">
+        <div class="flow-check" onclick="toggleFlow('mf-7')"></div>
+        <div class="flow-body">
+          <div class="flow-name">Thread-the-needle thoracic rotation</div>
+          <div class="flow-cue">On all fours. Take one hand and slide it along the floor under your body, letting your thoracic spine rotate. Follow the hand with your eyes. Go as far as comfortable, hold 2 sec, return. 8 reps each side. This directly addresses the thoracic stiffness that comes from shuttle + desk sitting.</div>
+          <div class="flow-meta"><span class="flow-time">8 reps each side</span><span class="focus-tag focus-thoracic">thoracic rotation</span><span class="focus-tag focus-spine">upper back</span></div>
+        </div>
+      </div>
+
+      <div class="flow-ex" id="mf-8">
+        <div class="flow-check" onclick="toggleFlow('mf-8')"></div>
+        <div class="flow-body">
+          <div class="flow-name">Cat-cow on all fours</div>
+          <div class="flow-cue">On hands and knees, wrists under shoulders, knees under hips. Exhale — round the spine to the ceiling, chin to chest. Inhale — drop the belly, lift the chest. Move slowly, hold 2 sec at each end. This is decompression for the lumbar discs specifically.</div>
+          <div class="flow-meta"><span class="flow-time">10 slow reps</span><span class="focus-tag focus-spine">lumbar decompression</span></div>
+        </div>
+      </div>
+
+      <div class="flow-ex" id="mf-9">
+        <div class="flow-check" onclick="toggleFlow('mf-9')"></div>
+        <div class="flow-body">
+          <div class="flow-name">Hip flexor lunge stretch</div>
+          <div class="flow-cue">From a lunge position, drop the back knee to the floor. Shift your weight forward until you feel a stretch at the front of the back hip. Keep your torso upright — don't lean. Hold 45 sec, then add a slight side lean away from the back leg to get the psoas specifically. This is critical for desk workers.</div>
+          <div class="flow-meta"><span class="flow-time">45 sec each side</span><span class="focus-tag focus-hip">hip flexors</span><span class="focus-tag focus-hip">psoas</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- FINISH -->
+  <div class="mob-phase" id="mf-finish">
+    <div class="phase"><div class="phase-label">Finish — 5 min · settle and breathe</div>
+
+      <div class="flow-ex" id="mf-10">
+        <div class="flow-check" onclick="toggleFlow('mf-10')"></div>
+        <div class="flow-body">
+          <div class="flow-name">Child's pose with side reach</div>
+          <div class="flow-cue">Kneel and sit back onto your heels, arms extended forward on the floor. Hold centre for 30 sec. Then walk both hands to the right — hold 30 sec to stretch the left lat and oblique. Walk to the left — hold 30 sec for the right side. Breathe into the stretch on every exhale.</div>
+          <div class="flow-meta"><span class="flow-time">90 sec total</span><span class="focus-tag focus-spine">lumbar</span><span class="focus-tag focus-thoracic">lat stretch</span></div>
+        </div>
+      </div>
+
+      <div class="flow-ex" id="mf-11">
+        <div class="flow-check" onclick="toggleFlow('mf-11')"></div>
+        <div class="flow-body">
+          <div class="flow-name">Legs up the wall (viparita karani)</div>
+          <div class="flow-cue">Sit sideways against the wall, then swing your legs up and lie on your back. Legs straight up the wall, arms relaxed at sides. Close your eyes. Let gravity passively decompress your lumbar spine and drain the legs. This is your reset for the day — use it. 3 min minimum.</div>
+          <div class="flow-meta"><span class="flow-time">3 min</span><span class="focus-tag focus-spine">passive decompression</span><span class="focus-tag focus-ham">hamstring release</span></div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="insight">
+      <div class="insight-label">Why this sequence for you</div>
+      <div class="insight-text">The 90/90 and thread-the-needle are the two highest-value moves in this flow. The 90/90 addresses the hip restriction that accumulates from compound lifting and shuttle sitting simultaneously. The thread-the-needle directly counteracts the thoracic stiffness from a desk job — which if left unchecked becomes the rounded-shoulder posture that undermines both executive presence and shoulder health. Legs up the wall at the end is genuinely restorative, not just a stretch — it shifts the nervous system toward parasympathetic recovery.</div>
+    </div>
+  </div>
+</div>
+
 <script>
+/* ── MASTER NAV ── */
 function showPage(id, btn) {
   document.querySelectorAll('.page').forEach(p => p.classList.remove('visible'));
   document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
@@ -467,16 +576,25 @@ function showTier(id, btn) {
   document.getElementById(id).classList.add('visible');
   btn.classList.add('active');
 }
+
+/* ── VIEW SWITCHING ── */
 function goToTraining() {
-  document.getElementById('view-master').classList.remove('visible');
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('visible'));
   document.getElementById('view-training').classList.add('visible');
   window.scrollTo(0,0);
 }
+function goToMobility() {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('visible'));
+  document.getElementById('view-mobility').classList.add('visible');
+  window.scrollTo(0,0);
+}
 function goToMaster() {
-  document.getElementById('view-training').classList.remove('visible');
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('visible'));
   document.getElementById('view-master').classList.add('visible');
   window.scrollTo(0,0);
 }
+
+/* ── TRAINING NAV ── */
 function showTrainPage(id, btn) {
   document.querySelectorAll('.train-page').forEach(p => p.classList.remove('visible'));
   document.querySelectorAll('.train-btn').forEach(b => b.classList.remove('active'));
@@ -484,6 +602,17 @@ function showTrainPage(id, btn) {
   if (btn) btn.classList.add('active');
   window.scrollTo(0,0);
 }
+
+/* ── MOBILITY SECTION NAV ── */
+function showMobSection(id, btn) {
+  document.querySelectorAll('.mob-phase').forEach(p => p.classList.remove('visible'));
+  document.querySelectorAll('.mob-section-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('visible');
+  btn.classList.add('active');
+  window.scrollTo(0,0);
+}
+
+/* ── CHECKS ── */
 function toggleEx(id) {
   const row = document.getElementById(id);
   const circle = row.querySelector('.check-circle');
@@ -500,11 +629,23 @@ function toggleMob(id) {
   localStorage.setItem('chk_'+id, checked ? '1' : '0');
   updateProgress(id.split('-')[0]);
 }
+function toggleFlow(id) {
+  const row = document.getElementById(id);
+  const circle = row.querySelector('.flow-check');
+  const checked = circle.classList.toggle('checked');
+  row.classList.toggle('done', checked);
+  localStorage.setItem('chk_'+id, checked ? '1' : '0');
+  updateMobProgress();
+}
+
+/* ── WEIGHTS ── */
 function saveWeight(id, val) {
   localStorage.setItem('wt_'+id, val);
   const badge = document.getElementById('ws-'+id);
   if (badge) { badge.classList.add('show'); clearTimeout(badge._t); badge._t = setTimeout(() => badge.classList.remove('show'), 1500); }
 }
+
+/* ── PROGRESS ── */
 function updateProgress(day) {
   const page = document.getElementById('tp-'+day);
   if (!page) return;
@@ -517,6 +658,18 @@ function updateProgress(day) {
   if (bar) bar.style.width = pct+'%';
   if (label) label.textContent = done+' of '+total+' done';
 }
+function updateMobProgress() {
+  const items = document.querySelectorAll('[id^="mf-"]');
+  let total=0, done=0;
+  items.forEach(item => { const c = item.querySelector('.flow-check'); if (c) { total++; if (c.classList.contains('checked')) done++; } });
+  const pct = total ? Math.round((done/total)*100) : 0;
+  const bar = document.getElementById('mob-bar');
+  const label = document.getElementById('mob-label');
+  if (bar) bar.style.width = pct+'%';
+  if (label) label.textContent = done+' of '+total+' done';
+}
+
+/* ── RESET ── */
 function resetDay(day) {
   const page = document.getElementById('tp-'+day);
   if (!page) return;
@@ -527,6 +680,16 @@ function resetDay(day) {
   });
   updateProgress(day);
 }
+function resetMobility() {
+  document.querySelectorAll('[id^="mf-"]').forEach(item => {
+    const c = item.querySelector('.flow-check');
+    if (c) { c.classList.remove('checked'); item.classList.remove('done'); }
+    localStorage.removeItem('chk_'+item.id);
+  });
+  updateMobProgress();
+}
+
+/* ── RESTORE ── */
 function restoreState() {
   ['d1','d2','d3','d4'].forEach(day => {
     const page = document.getElementById('tp-'+day);
@@ -543,7 +706,15 @@ function restoreState() {
     });
     updateProgress(day);
   });
+  document.querySelectorAll('[id^="mf-"]').forEach(item => {
+    if (localStorage.getItem('chk_'+item.id)==='1') {
+      const c = item.querySelector('.flow-check');
+      if (c) { c.classList.add('checked'); item.classList.add('done'); }
+    }
+  });
+  updateMobProgress();
 }
+
 restoreState();
 </script>
 </body>
